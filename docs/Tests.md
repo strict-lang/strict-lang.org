@@ -78,7 +78,7 @@ Every `strict test` of a file or folder does this automatically once the normal 
 | `+` and `-` or `*` and `/` are swapped | `total / 10` becomes `total * 10` |
 | A text is emptied | `"Fizz"` becomes `""` |
 
-A survivor is a `MutationSurvived` error with the line, what was changed and the method source, and it fails the run like a failing test:
+When every test still passes, the survivor is usually a `MutationSurvived` error with the line, what was changed and the method source, and that fails the run like a failing test. Not every survivor does. A mutant no test can tell from the code is listed in the folder's `EquivalentMutants.txt` as `Type.Method: replaced - with +: why the result is the same`, and that line fails no run. The run names those excused survivors. A listed line that matches no survivor of a file run is `MutationEquivalentNotFound`. A mutant whose tests time out (10 times what they took, tried twice) or whose run the VM stops is reported as `timed out` or `stopped by an error` and fails nothing:
 
 ```
 Shop/Shop.strict:line 4: MutationSurvived: Discount: replaced the comparison > with true kept passing all tests, improve the tests!
@@ -89,7 +89,7 @@ Shop/Shop.strict:line 4: MutationSurvived: Discount: replaced the comparison > w
   6: 	0
 ```
 
-The only test uses a total above 100, so a `Discount` that always takes the first branch passes just as well. Adding `Shop(50).Discount is 0` kills the mutant. Most survivors are like this: a corner case nobody tested, a boundary value, a list that was never empty. Others show code that does nothing: a check that an earlier line already covers, an empty-list shortcut that gives the same result as the loop, a `Substring` length that is clamped anyway. Then the right fix is to remove the code, not to add a test.
+The only test uses a total above 100, so a `Discount` that always takes the first branch passes just as well. Adding `Shop(50).Discount is 0` kills the mutant. Most survivors that are not listed as equivalent are like this: a corner case nobody tested, a boundary value, a list that was never empty. Others show code that does nothing: a check that an earlier line already covers, an empty-list shortcut that gives the same result as the loop, a `Substring` length that is clamped anyway. Then the right fix is to remove the code, not to add a test. An equivalent mutant stays listed, with the reason the result is the same.
 
 ## Why it is fast enough to run on every test
 
