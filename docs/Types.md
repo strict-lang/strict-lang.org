@@ -138,7 +138,7 @@ constant Google = "https://google.com"
 constant Microsoft = "https://microsoft.com"
 ```
 
-Use the values directly through the type name, no instance needed: `InstructionType.Add` or `Connection.Google`. Every enum gets the methods of [`Enum.strict`](https://github.com/strict-lang/Strict/blob/master/Enum.strict) (`GetName`, `CompareTo`, `Equals`). Types with only constants may have up to 40 of them instead of the usual 15 members.
+Use the values directly through the type name, no instance needed: `InstructionType.Add` or `Connection.Google`. Every enum gets the methods of [`Enum.strict`](https://github.com/strict-lang/Strict/blob/master/Enum.strict) (`GetName`, `CompareTo`, `Equals`). A type may have up to 15 `has` members and up to 40 constants.
 
 # Generics
 

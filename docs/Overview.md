@@ -55,7 +55,7 @@ See [Getting Started](GettingStarted.md) to build and run this yourself.
 
 ## Readable
 
-There is no fluff: no curly brackets, semicolons, empty lines, comments, access modifiers, `static`, `null`, inheritance or exceptions. Indentation is always one tab per level. Methods are short ([13 lines at most, including the header and tests](CodingStyle.md)), so any method fits on one screen and can be understood in seconds.
+There is no fluff: no curly brackets, semicolons, empty lines, comments, access modifiers, `static`, `null`, inheritance or exceptions. Indentation is always one tab per level. Methods are short ([10 leading test lines, 10 top-level plain assignments or `constant` lines, and 10 other lines](CodingStyle.md#limits); `Frame.Finish` may have 12 other lines), so any method fits on one screen and can be understood in seconds.
 
 ## Strict
 
