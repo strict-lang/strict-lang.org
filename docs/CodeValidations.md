@@ -72,16 +72,21 @@ The loop rules are checked by [`LoopBodies`](https://github.com/strict-lang/Stri
 
 # Limits and formatting
 
-These come from [`Limits`](https://github.com/strict-lang/Strict/blob/master/Validators/Limits.strict), see [Coding Style](CodingStyle.md#limits):
+These come from [`Limits`](https://github.com/strict-lang/Strict/blob/master/Validators/Limits.strict) and [`MethodBudgets`](https://github.com/strict-lang/Strict/blob/master/Validators/MethodBudgets.strict), see [Coding Style](CodingStyle.md#limits):
 
 | Rule | Meaning |
 |------|---------|
-| `CharacterCountMustBeWithinLimit` | A line is longer than 120 characters. |
-| `MethodLengthMustNotExceedTwelve` | A method body is longer than 12 lines, so the method is more than 13 lines with its header. |
+| `CharacterCountMustBeWithinLimit` | An indented line is longer than 120 characters. A line that starts with `constant` is longer than 240. |
+| `TestLinesMustNotExceedTen` | A method has more than 10 leading test lines. |
+| `LetLinesMustNotExceedTen` | A method has more than 10 top-level plain assignments or `constant` lines. |
+| `ProductionLinesMustNotExceedTen` | A method has more than 10 other lines: `mutable`, `if`, `for`, `return`, nested lines and the result. `Frame.Finish` may have 12 of those lines. |
 | `NestingMoreThanFiveLevelsIsNotAllowed` | Code is indented more than 5 levels deep. |
 | `ExtraWhitespacesFoundAtBeginningOfLine` | A line is indented with spaces instead of tabs. |
-| `MethodCountMustNotExceedLimit` | A type has more than 15 methods. |
-| `MemberCountShouldNotExceedLimit` | A type has more than 15 members, or more than 40 constants if it only has constants. |
+| `MethodCountMustNotExceedLimit` | A type that is not a base type has more than 18 methods. |
+| `MemberCountShouldNotExceedLimit` | A type has more than 15 `has` members. |
+| `ConstantCountShouldNotExceedLimit` | A type has more than 40 constants. |
+
+A file in a `Generated` folder gets 10 times the character, method-line and count limits. A file in a `Content` folder gets twice as much. Nesting depth and the spaces check are not scaled.
 
 # Rules applied while compiling
 

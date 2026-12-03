@@ -9,7 +9,7 @@ The posts of [3 November](/blog/2026/11/03/strictcomfy-moss-and-h3-from-the-gpu-
 
 ## A method called with arguments is a verb
 
-`strict check` runs `MethodNameMustFitItsResult`. A method that takes arguments is named with its verb. `Parsed` became `Parse`, `Loaded` became `Load`, `Rounded` became `Round`, `Decoded` became `Decode` and `Quoted` became `Quote`. A name that already starts with the verb stays, so `ReadModified` and `Embed` pass. The renames landed in two steps, with the new name hosted next to the old one until every caller had moved.
+`strict check` runs `MethodNameMustFitItsResult`. A method that takes arguments, and whose result is not `Boolean` and not its own type, is named with its verb. `Parsed` became `Parse`, `Loaded` became `Load`, `Rounded` became `Round`, `Decoded` became `Decode` and `Quoted` became `Quote`. A name that already starts with the verb stays, so `ReadModified` and `Embed` pass. The renames landed in two steps, with the new name hosted next to the old one until every caller had moved.
 
 `TestMustCallItsOwnMethod` is gone. A test line that also covers a helper is deliberate. Extra tests can sit on a neighbour when a method would otherwise go past ten test lines.
 
@@ -21,7 +21,7 @@ An Error check on the right stays on the right. `Exists(folder) or Create(folder
 
 Lists compare with `<` element by element. The first differing element decides, and a shorter prefix is smaller. `((1, 2), (0, 5), (0, 4, 1)).Sorted` is `((0, 4, 1), (0, 5), (1, 2))` on the VM and natively.
 
-Operator arguments are type checked like a call. `2 - "a"` used to give `2`, and `"a" - 2` used to give `-2`. Both are `ArgumentTypeMismatch`. `+` with `Text` on either side still joins text. `Mutable` takes one value, so `Mutable(1, 2)` is `TooManyArguments` where it used to return `1`.
+Operator arguments are type checked like a call. `2 - "a"` used to give `2`, and `"a" - 2` used to give `-2`. `2 - "a"` is `ArgumentTypeMismatch`, and `"a" - 2` is `MethodNotFound` (`Text` has `+` and `<`). `+` with `Text` on either side still joins text. `Mutable` takes one value, so `Mutable(1, 2)` is `TooManyArguments` where it used to return `1`.
 
 A copy that sets one member keeps the copied value's type arguments. `Holder(Holder(1, Loud), steps = 3)` was typed `Holder(Unknown)`. It is typed as the full constructor now.
 
@@ -31,7 +31,7 @@ A constant of a member's type does not hide that type. With `has holder Holder` 
 
 A trait can have constants, read on the type name, as in `Gate.Tolerance`. The checks that an implementer has every trait method no longer count those constants as methods. A type used as a trait without `has Trait` is refused. It used to pass `strict check`, and every call then failed with `TraitHasNoImplementation`.
 
-A parameter named like a member is refused by `strict test` and `strict build`, not only by `strict check`. That parameter used to read the member, so `Twice(number Number)` returned the member times two. A `from` parameter may use the member's name, because that is the value the member is set from: `has numbers with from(numbers Numbers)`. `value`, `index` and `outer` stay refused everywhere.
+A parameter named like a member is refused by `strict test` and `strict build`, not only by `strict check`. That parameter used to read the member, so `Twice(number Number)` returned the member times two. A `from` parameter may use the member's name, because that is the value the member is set from: `has numbers with from(numbers Numbers)`. `value` stays refused, and `index` and `outer` stay refused in a method that has a loop.
 
 A member's 32 bit constraint is read from its own `with`, not from inside a quoted text.
 
@@ -41,12 +41,12 @@ Brackets around a group that already has brackets are `BracketsMustBeNecessary`.
 
 These are errors, in the same way as the rules on [Code Validations](/docs/CodeValidations). Several of them used to pass `strict check` and fail later, or return a value other than the one written.
 
-- `MethodWithBranchMustHaveTestOrBeIO`: a method with a branch needs a test line, unless it does input or output. That covers `slow`, native, `Run`, hosted, and a call into a file, a process, the network or other native code.
-- `AccumulatingLoopMustBeForExpression`: a loop that only adds one element per step to a fresh list, then returns that list, is a `for` expression.
+- `MethodWithBranchMustHaveTestOrBeIO`: a method whose body has `if`, `for` or `then` needs a test line, unless it is `Run`, its header ends with `slow` or `native`, it is hosted, or it is or calls through to a `slow` or `native` method of `File`, `Directory`, `Process`, `Socket` or `Http`, or a method with no body.
+- `AccumulatingLoopMustBeForExpression`: a `mutable` list created empty with `List(`, then filled by adding one element per step of the following `for`, then returned, is a `for` expression.
 - `BooleanMustNotBeNumber`: an `Is`, `Has`, `Can` or `Should` method with no body returns a `Boolean`, not a `Number`.
-- `IndexMustBeNumber`: a list or a text is indexed with a `Number`, a `Byte` or a `Range`. More than one argument is the same issue, so `Link.Lean("a", 1)` is reported here. A call with too many arguments to a method whose name is plural is checked as well. Those calls used to skip the count and fail later with `Unsupported native call`.
+- `IndexMustBeNumber`: a list or a text is indexed with a `Number`, a `Byte` or a `Range`. More than one argument is the same issue, so `Link.Lean("a", 1)` is reported here. A call with too many arguments to a method whose name is plural is checked as well, unless its only parameter type is a list, `Generic` or `Generics`, a parameter type is unknown, or the call has no `.` and the type has a `Generic` member. Those calls used to skip the count and fail later with `Unsupported native call`.
 - `TypeNamesMustBeUnique` also covers a type file with the same name as a base type. Builds key types by their plain name, so a second `Library` was lost, or crashed when named with its folder. Program files keep the exception they already have when two files share a name.
-- `SameCallTwiceMustBeLet` flags a repeated read of `File`, `Directory`, `Process`, `Socket` or `Http` in one method. Another input or output call in between clears the earlier read, because that file or process may have changed. The rule used to flag every repeated call.
+- `SameCallTwiceMustBeLet` flags a repeated `Exists`, `ReadLines`, `ReadText`, `ReadBytes`, `Length`, `Modified`, `IsLocked`, `Files`, `Directories`, `Find` or `Variable` on `File`, `Directory`, `Process`, `Socket` or `Http` in one method. A write, or another `slow` call, in between clears the earlier read, because that file or process may have changed. The rule used to flag every repeated call.
 - A bare method name without the arguments it requires is `ArgumentMissing`.
 - A record returned where `Number`, `Text` or `Boolean` was declared, when the record has no member of that type, is `ReturnTypeMismatch` on the return line. A wrapper that has the member, such as `Degrees` with `has number`, stays allowed. Before the check, the native result of that return was the pointer bits, `1.06e-311`, and adding `1` gave `1`.
 - A cycle between folders is a check issue.
