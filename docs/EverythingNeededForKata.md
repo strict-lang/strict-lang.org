@@ -177,7 +177,7 @@ See [If](If.md).
 | `constant` members per type | 40 |
 | Nesting levels | 5 |
 
-Tabs only, one expression per line, no empty lines, no comments, no trailing blank line. At most 4 parameters ([Methods](Methods.md)). A method that needs more room is two methods. See [Coding Style](CodingStyle.md).
+Tabs only, one expression per line, no empty lines, no comments, no trailing blank line. A method has at most 4 parameters ([Methods](Methods.md)). More than 3 usually means an options type. A name is 2 to 50 characters. A variable or member is not a single character, except `x`, `y` and `z`. See [Coding Style](CodingStyle.md).
 
 # Ben
 

@@ -25,6 +25,8 @@ Line, method, member and nesting limits are checked by [`Validators/Limits.stric
 
 A file in a `Generated` folder gets 10 times the character, method-line and count limits. A file in a `Content` folder gets twice as much. Nesting depth is not scaled.
 
+A method has at most 4 parameters. More than 3 usually means an options type.
+
 # Formatting
 
 There is exactly one way to format Strict code:
@@ -56,6 +58,7 @@ There is exactly one way to format Strict code:
 * Types, public members and public methods start with an uppercase letter: `Number`, `Start`, `Floor`.
 * Private members, parameters and variables start with a lowercase letter: `number`, `startIndex`.
 * Names describe what something is, not how it is stored: `count`, not `iCount` or `countNumber`. See [Naming](Naming.md).
+* A name is 2 to 50 characters. A variable or member is not a single character, except `x`, `y` and `z`.
 * Lists are plurals: `numbers`, `Texts`, `ValidationIssues`.
 
 # Refactoring
