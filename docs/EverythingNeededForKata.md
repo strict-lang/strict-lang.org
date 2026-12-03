@@ -166,18 +166,22 @@ See [If](If.md).
 
 ## Limits
 
-`strict check` enforces these. The method and member counts are in [`Validators/Limits.strict`](https://github.com/strict-lang/Strict/blob/master/Validators/Limits.strict):
+`strict check` enforces these. Line length, counts and nesting are in [`Validators/Limits.strict`](https://github.com/strict-lang/Strict/blob/master/Validators/Limits.strict), and the method line budgets are in [`Validators/MethodBudgets.strict`](https://github.com/strict-lang/Strict/blob/master/Validators/MethodBudgets.strict):
 
-| Limit | Maximum |
-|------:|--------:|
-| Characters per line | 120 |
-| Lines per method, header and tests included | 13 |
-| Methods per type | 18 |
-| `has` members per type | 15 |
-| `constant` members per type | 40 |
-| Nesting levels | 5 |
+| Limit | Maximum | Notes |
+|------:|--------:|:------|
+| Characters per indented line | 120 | A line that starts with `constant` may have 240 |
+| Leading test lines | 10 | |
+| Top-level plain assignments or `constant` lines | 10 | |
+| Other lines per method | 10 | `mutable`, `if`, `for`, `return`, nested lines and the result. `Frame.Finish` may have 12 |
+| Methods per type | 18 | Not for base types |
+| `has` members per type | 15 | |
+| Constants per type | 40 | |
+| Nesting levels | 5 | |
 
-Tabs only, one expression per line, no empty lines, no comments, no trailing blank line. A method has at most 4 parameters ([Methods](Methods.md)). More than 3 usually means an options type. A name is 2 to 50 characters. A variable or member is not a single character, except `x`, `y` and `z`. See [Coding Style](CodingStyle.md).
+A file in a `Generated` folder gets 10 times the character, method-line and count limits. A file in a `Content` folder gets twice as much. Nesting depth is not scaled.
+
+Tabs only, one expression per line, no empty lines, no comments, no trailing blank line. A method has at most 4 required parameters ([Methods](Methods.md)). A default does not count, and `Run` is excepted. More than 3 usually means an options type. A name is 2 to 50 characters. A variable or member is not a single character, except `x`, `y` and `z`. See [Coding Style](CodingStyle.md).
 
 # Ben
 

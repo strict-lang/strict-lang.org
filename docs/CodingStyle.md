@@ -25,7 +25,7 @@ Line, method, member and nesting limits are checked by [`Validators/Limits.stric
 
 A file in a `Generated` folder gets 10 times the character, method-line and count limits. A file in a `Content` folder gets twice as much. Nesting depth is not scaled.
 
-A method has at most 4 parameters. More than 3 usually means an options type.
+A method has at most 4 required parameters. A default does not count, and `Run` is excepted. More than 3 usually means an options type.
 
 # Formatting
 
