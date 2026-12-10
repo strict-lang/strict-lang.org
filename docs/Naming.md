@@ -38,7 +38,7 @@ It is fine to reuse the same names over and over, like /entities, /services, /re
 * **Members don't repeat their type.** `has number`, `has text`, `has keysAndValues List(key Generic, mappedValue Generic)`. If the name says the type, the type is left out.
 * **Plurals are lists.** `numbers` is a list of `Number`, `ValidationIssues` is a list of `ValidationIssue`. Names never start with `List`: `numbers`, not `listOfNumbers`.
 * **Case shows visibility.** Types, public members and public methods start with an uppercase letter. Private members, parameters and variables start with a lowercase letter.
-* **No abbreviations or single letters.** `index`, not `i`. `separatorIndex`, not `si`. Names are 2 to 50 characters long.
+* **No abbreviations.** `index`, not `i`. `separatorIndex`, not `si`. A name is 2 to 50 characters. A variable or member is not a single character, except `x`, `y` and `z`.
 * **Short scope, short name. Long scope, longer name.** A loop body is fine with `next`. A member used across a type deserves `outputFilePath`.
 * **Keywords can't be names**, and neither can `value`, which is always the instance. A constant can't be named like a type or a method either. The [`Names` validator](CodeValidations.md#name-rules) checks all of this.
 

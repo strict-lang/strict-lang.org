@@ -55,7 +55,7 @@ See [Getting Started](GettingStarted.md) to build and run this yourself.
 
 ## Readable
 
-There is no fluff: no curly brackets, semicolons, empty lines, comments, access modifiers, `static`, `null`, inheritance or exceptions. Indentation is always one tab per level. Methods are short ([13 lines at most, including the header and tests](CodingStyle.md)), so any method fits on one screen and can be understood in seconds.
+There is no fluff: no curly brackets, semicolons, empty lines, comments, access modifiers, `static`, `null`, inheritance or exceptions. Indentation is always one tab per level. Methods are short ([10 leading test lines, 10 top-level plain assignments or `constant` lines, and 10 other lines](CodingStyle.md#limits); `Frame.Finish` may have 12 other lines), so any method fits on one screen and can be understood in seconds.
 
 ## Strict
 
@@ -65,7 +65,7 @@ There is exactly one way to do things. The compiler rejects anything that doesn'
 
 Tests are not optional, they are part of the method. Every method starts with test lines that show how to use it. This is why the base library doubles as the documentation of the language: open [`Number.strict`](https://github.com/strict-lang/Strict/blob/master/Number.strict) or [`List.strict`](https://github.com/strict-lang/Strict/blob/master/List.strict) and you see exactly what each method does. In [VS Code](GettingStarted.md#visual-studio-code), SCrunch runs the tests of a file and of every file that uses it each time you save. See [Tests](Tests.md).
 
-Passing tests are not enough. After they pass, `strict test` runs [mutation testing](Tests.md#mutation-testing) automatically: every method is changed in tiny ways (a comparison always true, `+` instead of `-`, a call dropped, the result replaced by `0`) and the tests run again. If a change goes unnoticed, the run fails with `MutationSurvived`: either a case is not tested, or the code makes no difference and can go. Mutants swap a single bytecode instruction right before execution, so several million mutation tests on the Strict repository cost seconds, not hours. Results are cached per type, VS Code only retests what a change affects, `strict test <package> unit` skips mutation testing and `full` runs everything.
+Passing tests are not enough. After they pass, `strict test` runs [mutation testing](Tests.md#mutation-testing) automatically: every method is changed in tiny ways (a comparison always true, `+` instead of `-`, a call dropped, the result replaced by `0`) and the tests run again. A change the tests miss fails the run with `MutationSurvived`, unless that mutant is listed in the folder's `EquivalentMutants.txt` with the reason the result is the same: that line does not fail the run. A listed line that matches no survivor is `MutationEquivalentNotFound`. A mutant that times out, or that the VM stops, fails nothing. Mutants swap a single bytecode instruction right before execution, so several million mutation tests on the Strict repository cost seconds, not hours. Results are cached per type, VS Code only retests what a change affects, `strict test <package> unit` skips mutation testing and `full` runs everything.
 
 ## Immutable and functional
 
@@ -85,7 +85,7 @@ Use established frameworks for the browser, HTTP, storage, graphics and platform
 
 ## Safe code from LLMs and agents
 
-It is extremely easy and safe to let LLMs and agents write .strict code, because everything they write has to follow the Strict rules, limits and guardrails: no duplicate code, everything must be tested, every method starts with its tests, no surviving mutants, no errors and no warnings. Each of these fails the build, so an LLM or a human has to rewrite the code before it is even allowed to build.
+It is extremely easy and safe to let LLMs and agents write .strict code, because everything they write has to follow the Strict rules, limits and guardrails: no duplicate code, everything must be tested, every method starts with its tests, no surviving mutant that is not listed as equivalent, no errors and no warnings. Each of these fails the build, so an LLM or a human has to rewrite the code before it is even allowed to build.
 
 ## A language that keeps moving
 
@@ -94,7 +94,8 @@ The flip side: when a new feature, a design change or a new limit comes in, all 
 # Current developments
 
 * **No `let` keyword, and `logger` is always there.** An assignment that is not `constant` or `mutable` is a let: `total = input + 5`. `logger` is the console logger in every method. A different logger is passed into `from`.
-* **Mutation testing on every test run:** each method is mutated and tested again after its tests pass, survivors fail the run. Over 6,400 surviving mutants across the Strict packages were fixed with better tests or by removing code that made no difference, see the [November 5 update](/blog/2026/11/05/mutation-testing-for-every-test).
+* **Mutation testing on every test run:** each method is mutated and tested again after its tests pass. A survivor fails the run, except one listed in `EquivalentMutants.txt` and one that times out or is stopped by the VM. Over 6,400 surviving mutants across the Strict packages were fixed with better tests or by removing code that made no difference, see the [November 5 update](/blog/2026/11/05/mutation-testing-for-every-test).
+* **Checks since 13 November:** a method called with arguments is named with its verb (`MethodNameMustFitItsResult`). A method with `if`, `for` or `then` needs a test line unless it is `Run`, `slow`, `native`, hosted, or reaches a `native` method. `and` and `or` on Booleans short-circuit. The rest of the new checks are on [Code Validations](CodeValidations.md). See the [3 December post](/blog/2026/12/03/verbs-short-circuit-and-november-checks).
 * **A much richer editor:** SCrunch test results, source-line values, coverage and timings; semantic highlighting, hover, completion and F12 navigation.
 * **Libraries and exact values:** native C/C# interop, generated bindings and stepped decimals that stay exact as C# `decimal` parameters and results.
 * **Local inference:** Qwen3-8B Q4_K_M at 181 decode tokens/second on an RTX 4090, up to 2,357 aggregate tokens/second across 32 sequences, Qwen3-Coder-30B-A3B at 210 decode tokens/second, and Qwen3.8 27B and Brilliance 50X at 55.4 and 45.3 tokens/second (84 for the 27B and 182 for Qwen3.5 9B with MTP drafts). [Measurements and conditions](MachineLearning.md) separate decode, prefill and batching.

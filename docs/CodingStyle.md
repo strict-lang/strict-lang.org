@@ -9,18 +9,23 @@ In most languages a coding style is a guideline. In Strict it is the language. C
 
 # Limits
 
-Line, method, member and nesting limits are checked by [`Validators/Limits.strict`](https://github.com/strict-lang/Strict/blob/master/Validators/Limits.strict) when you run `strict check`:
+Line, method, member and nesting limits are checked by [`Validators/Limits.strict`](https://github.com/strict-lang/Strict/blob/master/Validators/Limits.strict) and [`Validators/MethodBudgets.strict`](https://github.com/strict-lang/Strict/blob/master/Validators/MethodBudgets.strict) when you run `strict check`:
 
 | Code block | Limit | Notes |
 |-----------:|------:|:------|
-| Characters per line | 120 | Short lines are easier to read |
-| Lines per method | 13 | Including the header and the tests. Good methods have 1-5 lines of code |
-| Parameters per method | 4 | Keep them to a minimum, 0-2 is best |
-| Methods per type | 18 | Split bigger types into smaller ones |
-| Members per type | 15 | Types that only contain constants (enums) may have 40 |
-| Nesting depth | 5 | Don't indent too much |
-| Name length | 2-50 characters | No single letters, no novels |
-| Tests per method | at least 1 | Every method starts with tests |
+| Characters per indented line | 120 | A line that starts with `constant` may have 240 |
+| Leading test lines | 10 | |
+| Top-level plain assignments or `constant` lines | 10 | |
+| Other lines per method | 10 | `mutable`, `if`, `for`, `return`, nested lines and the result. `Frame.Finish` may have 12 |
+| Methods per type | 18 | Not for base types |
+| `has` members per type | 15 | |
+| Constants per type | 40 | |
+| Nesting depth | 5 | |
+| Tests per method | at least 1 | Every method needs one. `Limits` does not count them |
+
+A file in a `Generated` folder gets 10 times the character, method-line and count limits. A file in a `Content` folder gets twice as much. Nesting depth is not scaled.
+
+A method has at most 4 required parameters. A default does not count, and `Run` is excepted. More than 3 usually means an options type.
 
 # Formatting
 
@@ -53,6 +58,7 @@ There is exactly one way to format Strict code:
 * Types, public members and public methods start with an uppercase letter: `Number`, `Start`, `Floor`.
 * Private members, parameters and variables start with a lowercase letter: `number`, `startIndex`.
 * Names describe what something is, not how it is stored: `count`, not `iCount` or `countNumber`. See [Naming](Naming.md).
+* A name is 2 to 50 characters. A variable or member is not a single character, except `x`, `y` and `z`.
 * Lists are plurals: `numbers`, `Texts`, `ValidationIssues`.
 
 # Refactoring

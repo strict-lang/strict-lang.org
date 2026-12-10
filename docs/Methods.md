@@ -24,7 +24,8 @@ Clamp(minimum = 0, maximum = 1) Number
 * **Parameters are named like members.** If the name says the type, the type is left out: `Log(text)`, `from(path)`, `Index(other Generic)`, `Substring(start Number, length Number)`.
 * **Default values** make parameters optional: `Increment(amount = 1)`, `Combine(texts Texts, separator = ", ")`, `IsNearlyEqual(other, difference = Epsilon)`. A call can leave them out: `0.3.Clamp`.
 * **Parameters never change.** There are no `mutable` parameters. A method that changes what it is given works on a mutable copy and returns it: `Process(image) Image`, see [Members and Variables](Variables.md#parameters-never-change).
-* **At most 4 parameters.** If you need more, the method is doing too much.
+* A method has at most 4 required parameters. A default does not count, and `Run` is excepted. More than 3 usually means an options type.
+* A name is 2 to 50 characters. A variable or member is not a single character, except `x`, `y` and `z`.
 
 Methods may share a name if their parameter types differ. `List` has both `+(other) List` (add a list) and `+(generic) List` (add one element), and `Enum` has `GetName(type)` and `GetName(member Variable)`.
 
@@ -46,7 +47,7 @@ Index(other Generic) Number
 
 `if` and `for` are expressions too, so a method can end with them. A method that ends with a `for` loop returns the combined loop result: a list, a sum, a concatenated text, or for a `Boolean` method, whether any iteration was true. See [For](For.md#the-for-result).
 
-A method may be at most 13 lines long, including its header and tests. There are no empty lines and no comments.
+A method has at most 10 leading test lines, 10 top-level plain assignments or `constant` lines, and 10 other lines (`mutable`, `if`, `for`, `return`, nested lines and the result). `Frame.Finish` may have 12 other lines. There are no empty lines and no comments.
 
 # Computed methods
 
