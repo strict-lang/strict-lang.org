@@ -118,7 +118,7 @@ Traits are also how external code plugs in. [`Examples/NativeAdd/Adder.strict`](
 
 # Enums
 
-A type with only constants is an enum. Values without an assignment are numbered automatically, continuing from the previous value. From [`Examples/InstructionType.strict`](https://github.com/strict-lang/Strict/blob/master/Examples/InstructionType.strict):
+A type with only constants is an enum. Values without an assignment are numbered automatically, continuing from the previous value. Like in [`Bytecode/Binary/InstructionType.strict`](https://github.com/strict-lang/Strict/blob/master/Bytecode/Binary/InstructionType.strict):
 
 ```
 constant Set
@@ -131,7 +131,7 @@ constant GreaterThan
 constant LessThan
 ```
 
-`Set` is 0, `Divide` is 4 and `GreaterThan` is 101. Enum values can also be texts, as in a `Connection.strict` like this:
+`Set` is 0, `Divide` is 4 and `GreaterThan` is 101. Enum values can also be texts, for example in a `Connection` type:
 
 ```
 constant Google = "https://google.com"
