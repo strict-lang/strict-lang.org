@@ -23,7 +23,7 @@
       "Grammar"
     ],
     "Rules": ["CodingStyle", "CodeValidations", "Naming"],
-    "Source": ["BaseTypes", "Architecture", "Examples", "MachineLearning", "MossImage", "H3Video", "Benchmarks", "Modular"],
+    "Source": ["BaseTypes", "Architecture", "Examples", "MachineLearning", "MossImage", "H3Video", "Benchmarks", "Synthesis", "Modular"],
     "More": ["UsingApis", "Concurrency", "Microservices"]
   }
 }

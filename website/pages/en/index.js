@@ -155,6 +155,15 @@ const h3ImageSpeed = [
   { label: "ComfyUI 16 MP", value: 27.2 }
 ];
 
+const kataSpeed = [
+  { label: "Ben, remembered solution, verified", value: 0.05, strict: true },
+  { label: "Qwen3-8B on RTX 4090, loaded, unverified", value: 0.21 },
+  { label: "Ben, search with cached check, verified", value: 0.32, strict: true },
+  { label: "Claude Sonnet 5.5 API, unverified", value: 0.68 },
+  { label: "Ben, cold search, verified (4 of 5)", value: 1.09, strict: true },
+  { label: "Qwen3-8B, first answer after start", value: 9.4 }
+];
+
 const blurOneThread = [
   { label: "Strict, 1 thread", value: 181.1, strict: true },
   { label: "C (clang 23 -O3)", value: 193.3 },
@@ -545,6 +554,7 @@ function Index({ config: siteConfig }) {
               <li><a href="#generation">H3 video generation</a>: 2x faster, <a href="#generation">H3 image generation</a>: 2-4x faster</li>
               <li><a href="#leibniz">Leibniz benchmark</a>: 2x faster than C on official AMD EPYC, 4x on i9-13900KF</li>
               <li><a href="#performance">Game Engine</a>: some rendering benchmarks 2-10x faster than Unity</li>
+              <li><a href="#synthesis">Program synthesis</a>: Ben verifies a remembered small kata in 0.05 s on the CPU, 13x faster than a Claude Sonnet reply, and tests up to 1.7 million candidates per second</li>
               <li><a href={doc("Benchmarks") + "#fractalzoomer"}>FractalZoomer</a>: more than 10x faster than others (<a href={baseUrl + "games/FractalZoomer/FractalZoomer.html"}>try it locally in your browser</a>)</li>
             </ul>
             <p className="strictPlatforms">
@@ -815,6 +825,15 @@ function Index({ config: siteConfig }) {
                 </div>
                 <p className="strictBenchNote">More: <a href={doc("H3Video") + "#h3-image"}>H3 Image and editing</a>, source: <a href="https://github.com/strict-lang/StrictComfy">StrictComfy</a></p>
               </div>
+            </div>
+          </div>
+
+          <div className="strictPerfGrid" id="synthesis" style={{ marginTop: "24px" }}>
+            <div className="strictBenchCard">
+              <h3>Small Katas: Strict Synthesis against LLMs (CPU vs RTX 4090 and API)</h3>
+              <p className="sub">Average seconds to an answer for 5 small katas (lower is better). Ben answers are Strict programs that passed <code>strict test</code>, model answers are unchecked Python</p>
+              <BarChart rows={kataSpeed} unit="s" lower />
+              <p className="strictBenchNote">Ben on a Threadripper 3990X, CPU only, whole process including start and verification; the models get the prompt Solver sends, with the description that Ben's search does not read. Ben's cold search tests 0.5 to 1.7 million candidates per second and misses the leap year rule, which both models get from the description. December 13. Details: <a href={baseUrl + "blog/2026/12/13/ben-solver-candidates-per-second-and-games"}>blog post</a>, <a href={doc("Synthesis")}>how it is measured</a>.</p>
             </div>
           </div>
 

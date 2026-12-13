@@ -18,6 +18,7 @@ All paths are in the [Strict repository](https://github.com/strict-lang/Strict) 
 | GPT-2 text generation | [NeuralNetworks/Models/Gpt2Benchmark.strict](https://github.com/strict-lang/Strict/blob/master/NeuralNetworks/Models/Gpt2Benchmark.strict) | PyTorch with Hugging Face transformers |
 | Moss image generation | [StrictComfy MossImage.strict](https://github.com/strict-lang/StrictComfy/blob/main/MossImage.strict), [MossWeb.strict](https://github.com/strict-lang/StrictComfy/blob/main/MossWeb.strict) | ComfyUI |
 | MiniMax H3 video | [StrictComfy H3Video.strict](https://github.com/strict-lang/StrictComfy/blob/main/H3Video.strict) | ComfyUI |
+| Ben and Solver on small katas | [Program Synthesis Benchmarks](Synthesis.md) | Qwen3-8B (local), Claude Sonnet 5.5 (API) |
 
 # Image Blur
 

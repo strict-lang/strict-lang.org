@@ -87,6 +87,9 @@
       "Statements": {
         "title": "Statements and Expressions"
       },
+      "Synthesis": {
+        "title": "Program Synthesis Benchmarks"
+      },
       "Tests": {
         "title": "Tests"
       },
