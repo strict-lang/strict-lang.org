@@ -80,7 +80,7 @@ const siteConfig = {
     'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js',
     '/js/strict-mini-eval.js',
     '/js/strict-playground.js',
-    '/js/strict-theater.js',
+    '/js/strict-theater.js?2',
     '/js/strict-search.js',
     '/js/strict-nav.js',
     // Cookieless visitor counter, no consent banner needed. Skips localhost by itself.

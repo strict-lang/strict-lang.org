@@ -30,62 +30,6 @@ if (!hljs.getLanguage('strict')) {
   }));
 }
 
-const spotlightGames = [
-  { key: "soulcraft", title: "SoulCraft", year: 2012, genre: "Action RPG", price: "Free to Play", image: "SoulCraft.webp", featured: true,
-    comingSoon: true,
-    desc: "Fight as an Angel against Demons and Humans in real-world locations, 3D heroes with custom shaders and loot.",
-    facts: ["50M downloads"],
-    stores: [["Steam", "https://store.steampowered.com/app/369700/SoulCraft/"], ["Google Play", "https://play.google.com/store/apps/details?id=de.mobilebits.soulcraftdefault"], ["App Store", "https://apps.apple.com/app/soulcraft-action-rpg/id558133054"]] },
-  { key: "torinstowers", title: "Torins Towers", year: 2023, genre: "Real Time Strategy · Action", price: "Free to Play", image: "games/TorinsTowers.webp",
-    comingSoon: true,
-    desc: "Your army is your resource: sacrifice units at towers to upgrade, research and counter the enemy across 80 campaign and multiplayer levels.",
-    stores: [["Steam", "https://store.steampowered.com/app/1673670/Torins_Towers_Rise_of_Heroes/"], ["Google Play", "https://play.google.com/store/apps/details?id=net.deltaengine.towers"], ["App Store", "https://apps.apple.com/us/app/towers-rts/id1178379069"]] },
-  { key: "arenawars", title: "Arena Wars", year: 2004, genre: "Real Time Strategy · Capture the Flag", price: "Free to Play", image: "ArenaWars.webp",
-    comingSoon: true,
-    desc: "Fast real time strategy without base building: buy units, steal the enemy flag and bring it home.",
-    facts: ["First commercial .NET game ever", "1st Place German Innovation Price 2004", "GameStar 80%+ Award", "PC Action 80%"],
-    review: ["GameStar review 09/2004 (PDF)", "https://download.gamestar.de/public/30100/30173/09_2004_081ff.pdf"],
-    stores: [["Wishlist on Steam", "https://store.steampowered.com/app/468800/Arena_Wars_Reloaded/"]] },
-  { key: "fractalzoomer", title: "FractalZoomer", year: 1997, genre: "Sample", price: "Free", image: "games/FractalZoomer.webp",
-    desc: "Real time Mandelbrot and Julia explorer down to 1e35x zoom, all fractal math in Strict, running as WebGPU compute shaders in the browser.",
-    facts: ["12 ms per half megapixel image in the browser", "60 fps while zooming", "deep views find their iterations by themselves"],
-    review: ["Benchmarks and details", "/docs/Benchmarks#fractalzoomer"], stores: [] }
-];
-
-const moreGames = [
-  { key: "starfalldefense", title: "Starfall Defense", year: 2026, genre: "Tower Defense", image: "games/StarfallDefense.webp",
-    desc: "Defend the power core across 10 sci-fi levels with laser, rocket and plasma towers." },
-  { key: "quillhop", title: "Quillhop", year: 2026, genre: "Platformer", image: "games/Quillhop.jpg",
-    desc: "Nim the Quill hops through ten chapters of a torn atlas." },
-  { key: "forest", title: "Forest", year: 2026, genre: "Sample", image: "screenshots/Forest.webp",
-    desc: "Fir trees on rolling hills, all in one instanced draw call." },
-  { key: "elemental", title: "Elemental", year: 2020, genre: "Real Time Strategy", image: "games/Elemental.webp",
-    desc: "Fire against Earth: capture buildings that produce units." },
-  { key: "tinybat", title: "Tiny Bat", year: 2018, genre: "Arcade · Game Jam", image: "games/TinyBat.jpg",
-    desc: "Echo through dark caves without touching the walls." },
-  { key: "artifex", title: "Artifex", year: 2016, genre: "Physics Puzzle · Game Jam", image: "games/Artifex.webp",
-    desc: "Drag and rotate temple ruins to stack a tower above the line." },
-  { key: "breakout", title: "Breakout", year: 2013, genre: "Arcade", image: "games/Breakout.webp",
-    desc: "Paddle, ball and bricks with the original art and sounds." },
-  { key: "blocks", title: "Blocks", year: 2013, genre: "Puzzle", image: "games/Blocks.jpg",
-    desc: "Falling jewels. Arrows move and rotate, Space drops." },
-  { key: "ghostwars", title: "GhostWars", year: 2013, genre: "Strategy · Game Jam", image: "games/GhostWars.webp",
-    desc: "Send ghosts between trees until you own every tree." },
-  { key: "logoapp", title: "LogoApp", year: 2009, genre: "Sample", image: "games/LogoApp.webp",
-    desc: "Bouncing logos, the first sample of every engine version." },
-  { key: "racinggame", title: "Racing Game", year: 2006, genre: "Racing", image: "games/RacingGame.webp",
-    desc: "Three courses, car selection and lap records." },
-  { key: "rocketcommander", title: "Rocket Commander", year: 2005, genre: "Space Flight", image: "games/RocketCommander.webp",
-    desc: "Fly through moving asteroid fields, collect fuel and points." },
-  { key: "armiesofsteel", title: "Armies of Steel", year: 2005, genre: "Real Time Strategy", image: "games/ArmiesOfSteel.jpg",
-    desc: "Tank skirmish from 2005, revived in 2023." },
-  { key: "webwars", title: "WebWars", year: 1999, genre: "Real Time Strategy · Capture the Flag", image: "games/WebWars.jpg",
-    comingSoon: true,
-    desc: "Capture the flag against a computer player, from 1999." },
-  { key: "bentris", title: "BenTris", year: 1996, genre: "Puzzle", image: "games/BenTris.webp",
-    desc: "The oldest game here, from 1996, with the recovered DOS graphics." }
-];
-
 const gpt2Speed = [
   { label: "Strict, RTX 3080", value: 575, strict: true },
   { label: "PyTorch, CUDA float16", value: 187 },
@@ -555,7 +499,7 @@ function Index({ config: siteConfig }) {
               <li><a href="#leibniz">Leibniz benchmark</a>: 2x faster than C on official AMD EPYC, 4x on i9-13900KF</li>
               <li><a href="#performance">Game Engine</a>: some rendering benchmarks 2-10x faster than Unity</li>
               <li><a href="#synthesis">Program synthesis</a>: Ben verifies a remembered small kata in 0.05 s on the CPU, 13x faster than a Claude Sonnet reply, and tests up to 1.7 million candidates per second</li>
-              <li><a href={doc("Benchmarks") + "#fractalzoomer"}>FractalZoomer</a>: more than 10x faster than others (<a href={baseUrl + "games/FractalZoomer/FractalZoomer.html"}>try it locally in your browser</a>)</li>
+              <li><a href={doc("Benchmarks") + "#fractalzoomer"}>FractalZoomer</a>: more than 10x faster than others (<a href={"https://deltaengine.net/games/FractalZoomer/FractalZoomer.html"}>try it locally in your browser</a>)</li>
             </ul>
             <p className="strictPlatforms">
               {platforms.map(([name, anchor]) => (
@@ -582,75 +526,14 @@ function Index({ config: siteConfig }) {
         </div>
       </section>
 
-      {/* Web Games Theater & Arcade */}
+      {/* Games: list and games come from deltaengine.net, js/strict-theater.js fills #strictGames */}
       <section className="strictArcadeSection" id="games">
         <div className="wrapper">
           <div className="strictSectionHeading">
             <p className="strictEyebrow">Older games done by DeltaEngine, exDream, MobileBits are ported to Strict and run in the browser. Soon: SoulCraft, Arena Wars</p>
           </div>
-          <div className="strictArcadeSpotlight">
-            {spotlightGames.map(game => (
-              <article className={"strictSpotlightCard" + (game.featured ? " featured" : "")} key={game.key}>
-                <div className="strictCardMedia" data-play-game={game.key} title={"Play " + game.title}>
-                  <img src={img(game.image)} alt={game.title + " " + game.genre} loading="lazy" width="960" height="540" />
-                  <div className="strictCardBadges">
-                    <span className="strictBadge year">{game.year}</span>
-                    <span className="strictBadge f2p">{game.price}</span>
-                    {game.wip && <span className="strictBadge wip">Work in Progress</span>}
-                    {game.comingSoon && <span className="strictBadge comingSoon">Coming Soon</span>}
-                    {game.genre.split(" · ").map(genre => <span className="strictBadge genre" key={genre}>{genre}</span>)}
-                  </div>
-                </div>
-                <div className="strictSpotlightBody">
-                  <div className="strictSpotlightHeader">
-                    <h3>{game.title}</h3>
-                  </div>
-                  <p className="strictSpotlightDesc">{game.desc}</p>
-                  {game.facts && (
-                    <p className="strictSpotlightFacts">
-                      {game.facts.join(" · ")}
-                      {game.review && <span> · <a href={game.review[1]} target="_blank" rel="noopener">{game.review[0]}</a></span>}
-                    </p>
-                  )}
-                  <div className="strictCardActions">
-                    <button
-                      type="button"
-                      className={"strictPlayBtn" + (game.comingSoon ? " comingSoon" : "") + (game.wip ? " wip" : "")}
-                      data-play-game={game.key}
-                    >
-                      {game.comingSoon ? "Play in Browser (Coming Soon)" : (game.wip ? "▶ Play in Browser (Work in Progress)" : "▶ Play in Browser")}
-                    </button>
-                    <div className="strictStoreLinks">
-                      {game.stores.map(([name, url]) => (
-                        <a className="strictStoreBadge" href={url} target="_blank" rel="noopener" key={name}>{name}</a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          <h3 className="strictMoreGamesTitle">More games</h3>
-          <div className="strictMoreGames">
-            {moreGames.map(game => (
-              <div className="strictMoreGameCard" key={game.key}>
-                <div className="strictCardMedia" data-play-game={game.key} title={"Play " + game.title}>
-                  <img src={img(game.image)} alt={game.title + " " + game.genre} loading="lazy" width="480" height="300" />
-                  <div className="strictCardBadges">
-                    <span className="strictBadge year">{game.year}</span>
-                    {game.comingSoon && <span className="strictBadge comingSoon">Coming Soon</span>}
-                    {game.genre.split(" · ").map(genre => <span className="strictBadge genre" key={genre}>{genre}</span>)}
-                  </div>
-                </div>
-                <div className="strictMoreGameBody">
-                  <h4>{game.title}</h4>
-                  <p title={game.desc}>{game.desc}</p>
-                  <button type="button" className={"strictPlayBtn" + (game.comingSoon ? " comingSoon" : "")} data-play-game={game.key}>
-                    {game.comingSoon ? "Coming Soon" : "▶ Play in Browser"}
-                  </button>
-                </div>
-              </div>
-            ))}
+          <div id="strictGames">
+            <p>Loading the games&hellip; They are all at <a href="https://deltaengine.net/#current">deltaengine.net</a>.</p>
           </div>
         </div>
       </section>

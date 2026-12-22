@@ -526,21 +526,34 @@ input::placeholder { color: #acbdc8; }
   border-color: #276274;
 }
 
-.strictSpotlightBody {
+.deGameSection {
+  margin-bottom: 26px;
+}
+.deCardBody {
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
-.strictSpotlightHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 6px;
-}
-.strictSpotlightHeader h3 {
+.deCardBody h3 {
   font-size: 1.35rem;
-  margin: 0;
+  margin: 0 0 6px;
+}
+.deCardBody h4 {
+  font-size: 1.05rem;
+  margin: 0 0 3px;
+}
+.deStudio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--strict-muted);
+  font-size: 0.82rem;
+  margin: 0 0 10px;
+}
+.deStudio img {
+  height: 40px;
+  width: auto;
 }
 .strictSpotlightDesc {
   color: var(--strict-muted);
@@ -627,21 +640,14 @@ input::placeholder { color: #acbdc8; }
 .strictMoreGameCard .strictCardMedia {
   aspect-ratio: 16 / 10;
 }
-.strictMoreGameBody {
+.strictMoreGameCard .deCardBody {
   padding: 12px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
 }
-.strictMoreGameBody h4 {
-  font-size: 1.05rem;
-  margin: 0 0 3px;
-}
-.strictMoreGameBody p {
-  color: var(--strict-muted);
+.strictMoreGameCard .strictSpotlightDesc {
   font-size: 0.8rem;
-  line-height: 1.35;
-  margin-bottom: 8px;
+}
+.strictMoreGameCard .strictStoreLinks:empty {
+  display: none;
 }
 .strictMoreGameCard .strictPlayBtn {
   font-size: 0.8rem;
@@ -827,7 +833,7 @@ input::placeholder { color: #acbdc8; }
 }
 
 /* ==========================================================================
-   Game Theater Modal Player
+   Game Theater: a game of deltaengine.net in an iframe (js/strict-theater.js)
    ========================================================================== */
 .strictTheaterModal {
   position: fixed;
@@ -836,142 +842,69 @@ input::placeholder { color: #acbdc8; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-}
-.strictTheaterModal.hidden {
-  display: none !important;
-}
-.stm-backdrop {
-  position: absolute;
-  inset: 0;
+  padding: 0;
   background: rgba(3, 8, 12, 0.88);
-  backdrop-filter: blur(8px);
 }
+/* Most games are made for 16:9 and cut off the top and bottom in a wider window */
 .stm-window {
-  position: relative;
-  z-index: 2;
-  width: min(1200px, 95vw);
-  height: min(820px, 92vh);
+  width: min(96vw, (94vh - 46px) * 16 / 9);
+  height: 94vh;
   background: #081117;
   border: 1px solid var(--strict-border);
   border-radius: 12px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 .stm-header {
-  padding: 14px 20px;
+  padding: 8px 14px;
   background: #0b1821;
   border-bottom: 1px solid var(--strict-border);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-.stm-title-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 14px;
 }
 .stm-title {
-  font-size: 1.25rem;
-  margin: 0;
+  font-size: 1.1rem;
+  margin: 0 auto 0 0;
 }
-.stm-badge {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: #173241;
-  color: #8be0ee;
-  border: 1px solid #28546d;
+.stm-header a {
+  font-size: 0.85rem;
 }
-.stm-badge.f2p {
-  background: rgba(255, 209, 102, 0.2);
-  color: #ffd166;
-  border-color: rgba(255, 209, 102, 0.4);
-}
-.stm-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.stm-btn {
+.stm-close {
   background: #142834;
   color: #d8e7ef;
   border: 1px solid var(--strict-border);
   border-radius: 6px;
-  padding: 6px 12px;
-  font-size: 0.85rem;
+  padding: 6px 14px;
   font-weight: 600;
   cursor: pointer;
 }
-.stm-btn:hover {
+.stm-close:hover {
   background: #1f3b4c;
   color: #fff;
 }
-.stm-btn.close {
-  background: #2b1d24;
-  border-color: #583344;
-  color: #ff98aa;
-  padding: 6px 14px;
-}
-.stm-btn.close:hover {
-  background: #462535;
-  color: #fff;
-}
-
-.stm-body {
-  position: relative;
+.stm-window iframe {
   flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
   background: #000;
-  overflow: hidden;
 }
-.stm-loading {
-  position: absolute;
-  inset: 0;
-  background: #081117;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  color: #9cb3bf;
-  z-index: 1;
-}
-
-.stm-footer {
-  padding: 12px 20px;
-  background: #0b1821;
-  border-top: 1px solid var(--strict-border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.stm-store-note {
-  font-size: 0.85rem;
-  color: #ffd885;
-}
-.stm-store-links {
-  display: flex;
-  gap: 8px;
-}
-.stm-store-btn {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 5px;
-  background: #142834;
-  border: 1px solid #2f5062;
-  color: #d6e8f2;
-  text-decoration: none;
-}
-.stm-store-btn:hover {
-  background: #203f52;
-  color: #fff;
+@media (max-width: 900px), (max-height: 520px) {
+  .stm-window {
+    width: min(100vw, (100dvh - 36px) * 16 / 9);
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .stm-header {
+    padding: 2px 8px;
+    min-height: 32px;
+  }
+  .stm-title {
+    font-size: 0.9rem;
+  }
 }
 
 @media (max-width: 900px) {

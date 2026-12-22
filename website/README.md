@@ -14,3 +14,5 @@ Build to create all the html/js files to copy onto production webserver:
 ```sh
 $ yarn build
 ```
+
+The games are hosted on https://deltaengine.net only: `static/js/strict-theater.js` fills the games part of the main page from https://deltaengine.net/games and opens a game in an iframe, `static/web.config` sends old `/games/...` addresses there. Publish without a `games` folder, and only after the games are live there.
