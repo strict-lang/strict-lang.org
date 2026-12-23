@@ -185,8 +185,9 @@ function renderShellPage(pageTitle, mainHtml, activeYear) {
   if (mainStart < 0 || footerStart < 0) return out;
   const recentHtml = posts.slice(0, 5).map(p => `<li class="navListItem"><a class="navItem" href="${p.url}">${esc(p.title)}</a></li>`).join('');
   const sidebarHtml = `<div class="docsNavContainer" id="docsNav"><nav class="toc"><div class="toggleNav"><section class="navWrapper wrapper"><div class="navBreadcrumb wrapper"><div class="navToggle" id="navToggler"><div class="hamburger-menu"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div></div><h2><i>›</i><span>Blog Navigation</span></h2></div><div class="navGroups"><div class="navGroup"><h3 class="navGroupCategoryTitle">Recent Posts</h3><ul class="">${recentHtml}</ul>${buildSidebarExtra(activeYear)}</div></div></section></div></nav></div>`;
+  const scrollScript = '<script>(function(){var toc=document.querySelector(".toc");var el=document.querySelector(".blogSidebarYear[open]");if(toc&&el&&toc.scrollHeight>toc.clientHeight){toc.scrollTop=Math.max(0,el.offsetTop-toc.clientHeight/3);}})();</script>';
   const bodyHtml = `<div class="docMainWrapper wrapper">${sidebarHtml}<div class="container mainContainer postContainer blogContainer"><div class="wrapper"><div class="posts"><div class="post">${mainHtml}</div></div></div></div></div></div>`;
-  return out.slice(0, out.indexOf('<div class="docMainWrapper wrapper">')) + bodyHtml + out.slice(footerStart);
+  return (out.slice(0, out.indexOf('<div class="docMainWrapper wrapper">')) + bodyHtml + out.slice(footerStart)).replace('</body>', `${scrollScript}</body>`);
 }
 
 // 1. /blog/archive/index.html
@@ -284,7 +285,8 @@ const sidebarExtraDefault = buildSidebarExtra(years[0]);
 
 function injectSidebar(html, activeYear) {
   const extra = activeYear === years[0] ? sidebarExtraDefault : buildSidebarExtra(activeYear);
-  return html.replace(/(<h3 class="navGroupCategoryTitle">Recent Posts<\/h3><ul class="">[\s\S]*?<\/ul>)/, `$1${extra}`);
+  const scrollScript = '<script>(function(){var toc=document.querySelector(".toc");var el=document.querySelector(".blogSidebarYear[open]");if(toc&&el&&toc.scrollHeight>toc.clientHeight){toc.scrollTop=Math.max(0,el.offsetTop-toc.clientHeight/3);}})();</script>';
+  return html.replace(/(<h3 class="navGroupCategoryTitle">Recent Posts<\/h3><ul class="">[\s\S]*?<\/ul>)/, `$1${extra}`).replace('</body>', `${scrollScript}</body>`);
 }
 
 for (let i = 0; i < posts.length; i++) {

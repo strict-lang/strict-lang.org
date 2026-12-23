@@ -1120,19 +1120,23 @@ input::placeholder { color: #acbdc8; }
 .blogArchiveDate { display: inline-block; width: 92px; opacity: .75; font-size: 0.88rem; }
 .blogYearItem { margin: 14px 0; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
 .blogYearExcerpt { margin: 4px 0 0; opacity: .82; font-size: 0.92rem; }
-.blogSidebarGroup { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.blogSidebarGroup { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); color: #9ec4d0; }
 .blogSidebarGroup h4 { margin: 0 0 8px; font-size: 0.95rem; }
-.blogSidebarYear summary { cursor: pointer; padding: 2px 0; font-size: 0.88rem; }
-.blogSidebarMonths { list-style: none; padding-left: 14px; margin: 4px 0 6px; font-size: 0.83rem; }
+.blogSidebarYear summary { cursor: pointer; padding: 2px 0; font-size: 0.88rem; color: #9ec4d0; }
+.blogSidebarYear summary a, .blogSidebarMonths li a, .blogSidebarTopics li a { display: inline !important; padding: 0 !important; }
+.blogSidebarMonths { list-style: none; padding-left: 14px; margin: 4px 0 6px; font-size: 0.83rem; color: #9ec4d0; }
 .blogSidebarMonths li { margin: 2px 0; }
-.blogSidebarTopics { list-style: none; padding-left: 0; margin: 0; font-size: 0.86rem; }
+.blogSidebarTopics { list-style: none; padding-left: 0; margin: 0; font-size: 0.86rem; color: #9ec4d0; }
 .blogSidebarTopics li { margin: 3px 0; }
+.blogArchiveYear, .blogArchiveMonth, .blogArchiveList li { color: #9ec4d0; }
 .blogPagination { display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0; align-items: center; }
 .blogPageLink { padding: 4px 9px; border-radius: 4px; border: 1px solid rgba(77, 195, 224, .3); font-size: 0.82rem; text-decoration: none; }
 .blogPageLink.active { background: rgba(77, 195, 224, .25); font-weight: 700; }
 @media (max-width: 599.98px) {
-  .docMainWrapper, .blogContainer, .blogContainer .wrapper { max-width: 100%; box-sizing: border-box; overflow-x: hidden; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .docMainWrapper, .blogContainer, .blogContainer .wrapper, .blogContainer .posts, .blogContainer .post { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: hidden; }
+  .blogContainer .post pre { max-width: 100%; overflow-x: auto; }
   .blogPostNav a { max-width: 100%; }
-  .blogContainer .post, .blogArchiveYear, .blogArchiveList li, .blogYearItem { max-width: 100%; overflow-wrap: anywhere; }
+  .blogContainer .post, .blogArchiveYear, .blogArchiveList li, .blogYearItem { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
   .blogArchiveDate { display: block; width: auto; }
 }
