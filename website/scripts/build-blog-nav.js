@@ -176,7 +176,8 @@ function buildSidebarExtra(activeYear) {
   return html;
 }
 
-const templateHtml = fs.readFileSync(path.join(BLOG_OUT, 'index.html'), 'utf8');
+const templateHtml = fs.readFileSync(path.join(BLOG_OUT, 'index.html'), 'utf8')
+  .replace('</head>', '<link rel="stylesheet" href="/css/blog-nav.css"/></head>');
 
 function renderShellPage(pageTitle, mainHtml, activeYear) {
   let out = templateHtml.replace(/<title>[^<]*<\/title>/, `<title>${esc(pageTitle)} · Strict Programming Language</title>`);
@@ -286,7 +287,10 @@ const sidebarExtraDefault = buildSidebarExtra(years[0]);
 function injectSidebar(html, activeYear) {
   const extra = activeYear === years[0] ? sidebarExtraDefault : buildSidebarExtra(activeYear);
   const scrollScript = '<script>(function(){var toc=document.querySelector(".toc");var el=document.querySelector(".blogSidebarYear[open]");if(toc&&el&&toc.scrollHeight>toc.clientHeight){toc.scrollTop=Math.max(0,el.offsetTop-toc.clientHeight/3);}})();</script>';
-  return html.replace(/(<h3 class="navGroupCategoryTitle">Recent Posts<\/h3><ul class="">[\s\S]*?<\/ul>)/, `$1${extra}`).replace('</body>', `${scrollScript}</body>`);
+  return html
+    .replace('</head>', '<link rel="stylesheet" href="/css/blog-nav.css"/></head>')
+    .replace(/(<h3 class="navGroupCategoryTitle">Recent Posts<\/h3><ul class="">[\s\S]*?<\/ul>)/, `$1${extra}`)
+    .replace('</body>', `${scrollScript}</body>`);
 }
 
 for (let i = 0; i < posts.length; i++) {
