@@ -94,7 +94,7 @@ const siteConfig = {
   cleanUrl: true,
   enableUpdateBy: true,
   enableUpdateTime: true,
-  blogSidebarCount: 'ALL',
+  blogSidebarCount: 10,
   repoUrl: "https://github.com/strict-lang/Strict",
   websiteRepoUrl: "https://github.com/strict-lang/strict-lang.org",
   ogImage: 'img/StrictBanner.png',

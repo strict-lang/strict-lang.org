@@ -46,7 +46,7 @@ for (const file of fs.readdirSync(blogFolder).filter(name => name.endsWith('.md'
     title: meta.title || match[4],
     url: `/blog/${match[1]}/${match[2]}/${match[3]}/${encodeURI(match[4])}`,
     headings: headings(body),
-    text: plain(body)
+    text: plain(body).slice(0, 400)
   });
 }
 // The main page: split at its sections and keep the visible text of each
