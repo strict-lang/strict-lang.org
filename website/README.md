@@ -1,21 +1,17 @@
-Contains all documentation and the overview site for the Strict Programming Language. This website was created with [Docusaurus](https://docusaurus.io/).
+# Website setup
 
-Make sure all the dependencies for the website are installed (all of the following in this /website folder):
-```sh
-$ yarn
-```
+From this folder run `yarn` to install dependencies.
+Use `yarn start` for local development and `yarn build` for deployment.
 
-Run your dev server:
-```sh
-$ yarn start
-```
+## Deployment
 
-Build to create all the html/js files to copy onto production webserver:
-```sh
-$ yarn build
-```
+1. Back up AiServer's live folder `C:\inetpub\wwwroot\strict-lang.org` to `C:\code\OldWebsites\strict-lang.org-previous` outside the web root.
+2. Copy changed pictures, CSS and JavaScript first. Publish HTML last.
+3. Leave out the games folder. Restore the backup if the site fails.
 
-The games are hosted on https://deltaengine.net only: `static/js/strict-theater.js` fills the games part of the main page from https://deltaengine.net/games and opens a game in an iframe, `static/web.config` sends old `/games/...` addresses there. The live folder is `C:\inetpub\wwwroot\strict-lang.org` on AiServer, the only one for this site: copy the changed build files into it, pictures, css and js first and html last, without a `games` folder. Save the live folder outside of wwwroot before (`C:\code\OldWebsites\strict-lang.org-previous`) as the way back.
+## Games and redirects
 
+`static/js/strict-theater.js` lists games from https://deltaengine.net/games and opens them in an iframe.
+`static/web.config` redirects old game URLs there.
 
 `blog.deltaengine.net` and `benjaminnitschke.com` use permanent `301` redirects to `https://strict-lang.org/blog/` for known posts, categories, archives, feeds, and media, and temporary `302` redirects for unknown fallback paths.

@@ -1,5 +1,5 @@
-Strict Programming Language Website and Documentation hosted at https://strict-lang.org
+# Strict website
 
-The language itself, its standard library and the self-hosted compiler are at https://github.com/strict-lang/Strict
-
-Made with https://docusaurus.io (see [website/README.md](website/README.md) to build it)
+This repository builds [strict-lang.org](https://strict-lang.org) with Docusaurus.
+See [Strict](https://github.com/strict-lang/Strict) for the compiler and standard library.
+See [website setup](website/README.md) to build and deploy the site.
