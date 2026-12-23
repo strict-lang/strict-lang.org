@@ -1103,3 +1103,36 @@ input::placeholder { color: #acbdc8; }
   .strictSearch input { width: 100%; box-sizing: border-box; padding: 8px 12px; font-size: 1rem; }
   .strictSearchResults { left: 20px !important; right: 20px !important; width: auto; }
 }
+
+/* Blog archive, year pages, topics, sidebar navigation, and numbered pagination */
+.blogTopicPills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
+.blogTopicPill { display: inline-block; padding: 3px 10px; border-radius: 12px; background: rgba(77, 195, 224, .14); border: 1px solid rgba(77, 195, 224, .35); color: #7fdcf2 !important; font-size: 0.82rem; text-decoration: none !important; }
+.blogTopicPill:hover { background: rgba(77, 195, 224, .28); }
+.blogPostNav { display: flex; justify-content: space-between; gap: 16px; margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .14); flex-wrap: wrap; }
+.blogPostNav a { max-width: 48%; text-decoration: none; }
+.blogPostNavLabel { display: block; font-size: 0.78rem; opacity: .72; }
+.blogArchiveYear, .blogArchiveMonth { margin: 8px 0; }
+.blogArchiveYear > summary { font-size: 1.15rem; font-weight: 600; cursor: pointer; padding: 6px 0; }
+.blogArchiveMonth { margin-left: 18px; }
+.blogArchiveMonth > summary { font-weight: 600; cursor: pointer; padding: 4px 0; }
+.blogArchiveList { list-style: none; padding-left: 18px; margin: 6px 0 12px; }
+.blogArchiveList li { margin: 4px 0; }
+.blogArchiveDate { display: inline-block; width: 92px; opacity: .75; font-size: 0.88rem; }
+.blogYearItem { margin: 14px 0; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.blogYearExcerpt { margin: 4px 0 0; opacity: .82; font-size: 0.92rem; }
+.blogSidebarGroup { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.blogSidebarGroup h4 { margin: 0 0 8px; font-size: 0.95rem; }
+.blogSidebarYear summary { cursor: pointer; padding: 2px 0; font-size: 0.88rem; }
+.blogSidebarMonths { list-style: none; padding-left: 14px; margin: 4px 0 6px; font-size: 0.83rem; }
+.blogSidebarMonths li { margin: 2px 0; }
+.blogSidebarTopics { list-style: none; padding-left: 0; margin: 0; font-size: 0.86rem; }
+.blogSidebarTopics li { margin: 3px 0; }
+.blogPagination { display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0; align-items: center; }
+.blogPageLink { padding: 4px 9px; border-radius: 4px; border: 1px solid rgba(77, 195, 224, .3); font-size: 0.82rem; text-decoration: none; }
+.blogPageLink.active { background: rgba(77, 195, 224, .25); font-weight: 700; }
+@media (max-width: 599.98px) {
+  .docMainWrapper, .blogContainer, .blogContainer .wrapper { max-width: 100%; box-sizing: border-box; overflow-x: hidden; }
+  .blogPostNav a { max-width: 100%; }
+  .blogContainer .post, .blogArchiveYear, .blogArchiveList li, .blogYearItem { max-width: 100%; overflow-wrap: anywhere; }
+  .blogArchiveDate { display: block; width: auto; }
+}

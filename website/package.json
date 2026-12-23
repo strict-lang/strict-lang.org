@@ -6,6 +6,7 @@
     "start": "docusaurus-start",
     "prebuild": "node scripts/build-search-index.js",
     "build": "docusaurus-build",
+    "postbuild": "node scripts/build-blog-nav.js",
     "prepublish-gh-pages": "node scripts/build-search-index.js",
     "publish-gh-pages": "docusaurus-publish",
     "write-translations": "docusaurus-write-translations",
