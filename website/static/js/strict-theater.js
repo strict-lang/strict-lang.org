@@ -8,7 +8,7 @@
   const site = 'https://deltaengine.net';
   // Starfall Defense keeps the progress of a player on deltaengine.net (an iframe has its own, empty one) and leaves
   // its page for the ad after EXIT, which stores refuse inside an iframe.
-  const ownPage = ['StarfallDefense'];
+  const ownPage = ['TorinsDefense', 'StarfallDefense'];
   let theater = null;
 
   function framedGame(link) {
