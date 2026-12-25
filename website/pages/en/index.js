@@ -573,13 +573,13 @@ function Index({ config: siteConfig }) {
                 <h3>Game Engine Stress Test: Bouncing Logos</h3>
                 <p className="sub">Every logo entity is: sprite, velocity, spin, moving, turning, bouncing, sound</p>
                 <ResultTable columns={["Logos", "Strict", "Unity 2022.3"]} rows={logoFrames} />
-                <p className="strictBenchNote">Strict: new immutable entities built on all cores, one instanced draw call. Unity: a SpriteRenderer per logo. Sources: <a href="https://github.com/strict-lang/DeltaEngine/tree/main/Games/LogoApp">LogoApp</a>, <a href="https://github.com/strict-lang/DeltaEngine/tree/main/Games/LogoApp/Compare">Unity scene</a>.</p>
+                <p className="strictBenchNote">Strict: new immutable entities built on all cores, one instanced draw call. Unity: a SpriteRenderer per logo. Sources: DeltaEngine LogoApp and Unity comparison scene.</p>
               </div>
               <div className="strictBenchCard">
                 <h3>Entity Stress Test: Particles</h3>
                 <p className="sub">Every particle is an entity: position, velocity, rotation, scale and lifetime</p>
                 <ResultTable columns={["Particles", "Strict", "Unity, ParticleSystem", "Unity, MonoBehaviours"]} rows={particleTicks} />
-                <p className="strictBenchNote">Strict: a new immutable list built on all cores every tick. Unity: its native particle system, or 5 MonoBehaviour Updates per particle. Sources: <a href="https://github.com/strict-lang/DeltaEngine/tree/main/Games/ParticleStress">ParticleStress</a>, <a href="https://github.com/strict-lang/DeltaEngine/tree/main/Games/ParticleStress/Compare">Unity scene</a>.</p>
+                <p className="strictBenchNote">Strict: a new immutable list built on all cores every tick. Unity: its native particle system, or 5 MonoBehaviour Updates per particle. Sources: DeltaEngine ParticleStress and Unity comparison scene.</p>
               </div>
             </div>
             <div className="strictBenchCard">
@@ -587,7 +587,7 @@ function Index({ config: siteConfig }) {
               <p className="sub">Fir trees of 156 triangles with shadows on hills that fade into the haze, every tree sways in the wind every frame</p>
               <img className="strictBenchImage" src={img("screenshots/Forest.webp")} alt="A fir forest on rolling hills fading into the haze, rendered by the Strict Forest stress test" loading="lazy" width="960" height="540" />
               <ResultTable columns={["Trees", "Strict", "Unity, GameObjects", "Unity, instanced"]} rows={forestFrames} />
-              <p className="strictBenchNote">Strict: one instanced draw call, 15.6 million triangles at 100,000 trees. Unity: GameObjects or RenderMeshInstanced. Sources: <a href="https://github.com/strict-lang/DeltaEngine/tree/main/Games/Forest">Forest</a>, <a href="https://github.com/strict-lang/DeltaEngine/tree/main/Games/Forest/Compare">Unity scene</a>.</p>
+              <p className="strictBenchNote">Strict: one instanced draw call, 15.6 million triangles at 100,000 trees. Unity: GameObjects or RenderMeshInstanced. Sources: DeltaEngine Forest and Unity comparison scene.</p>
             </div>
           </div>
 

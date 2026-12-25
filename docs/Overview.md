@@ -19,7 +19,7 @@ The Testing view connects the project overview to each type and method. A unit t
 
 The long-term goal is a system that computers can understand, modify and write as well as humans. Short methods, explicit examples and fast execution are the foundation. [Ben and Solver](EverythingNeededForKata.md#ben), not released yet, are that next layer: they search variations, keep only programs Strict accepts, and grow a knowledge base of skills. Today's games, models and the compiler itself are the workloads that keep this layer fast.
 
-Strict is written in Strict. The compiler is a set of `.strict` packages that compiles itself into a native executable. No .NET, JVM or other runtime is needed. The C# implementation that bootstrapped the language lives on the [`dotnet` branch](https://github.com/strict-lang/Strict/tree/dotnet). All source code is at [github.com/strict-lang/Strict](https://github.com/strict-lang/Strict).
+Strict is written in Strict. The compiler is a set of `.strict` packages that compiles itself into a native executable. No .NET, JVM or other runtime is needed. The C# implementation that bootstrapped the language lived on the former `dotnet` branch. All source code is at [github.com/strict-lang/Strict](https://github.com/strict-lang/Strict).
 
 # A first look
 
@@ -129,12 +129,12 @@ Only code that is actually called is ever parsed, validated, tested and executed
 
 # History
 
-[Benjamin Nitschke](https://BenjaminNitschke.com) first wanted to write his own programming language in the 1990s, after reading his favorite book, "Gödel, Escher, Bach" by Douglas R. Hofstadter, as a child. The first iteration was built in 2008–2010. It worked, but it lacked integration and was dropped in favor of Lua. The current repository started on 2020-06-16 as an experiment in editor plugins and rethinking low-level parsing, using the [old Strict SDK](https://github.com/strict-lang/sdk) as a guide. A few Delta Engine employees helped from 2020 to 2022 (see the [blog](/blog)).
+[Benjamin Nitschke](https://BenjaminNitschke.com) first wanted to write his own programming language in the 1990s, after reading his favorite book, "Gödel, Escher, Bach" by Douglas R. Hofstadter, as a child. The first iteration was built in 2008–2010. It worked, but it lacked integration and was dropped in favor of Lua. The current repository started on 2020-06-16 as an experiment in editor plugins and rethinking low-level parsing, using the old Strict SDK as a guide. A few Delta Engine employees helped from 2020 to 2022 (see the [blog](/blog)).
 
 In mid 2025 Benjamin picked the project up again, working alone. In 2026 the C# implementation was converted step by step into `.strict` files, until Strict could compile itself natively. The goal is still the original one: a base layer that computers can actually understand and build on. Think of the way DNA and proteins are the building blocks of life, even though day to day we don't really think about them much.
 
 # References
 
-* [Structure and Interpretation of Computer Programs](https://web.mit.edu/alexmv/6.037/sicp.pdf): a great way to learn functional programming in Lisp/Scheme.
+* [Structure and Interpretation of Computer Programs](https://en.wikipedia.org/wiki/Structure_and_Interpretation_of_Computer_Programs): a great way to learn functional programming in Lisp/Scheme.
 * [Clean Code](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) by Uncle Bob: the best guide to the test-driven, clean style Strict enforces.
 * [Gödel, Escher, Bach](https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach) by Douglas R. Hofstadter.

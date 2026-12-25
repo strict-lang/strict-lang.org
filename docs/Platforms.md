@@ -14,7 +14,7 @@ The same `.strict` code builds for Windows, Linux, macOS, iOS, Android and the w
 | [iOS](#ios) | `strict build Game.strict ios` | `Game.ios.a` static archive | In progress |
 | [Web](#web) | `strict build Game.strict web` | WebAssembly, WebGL 2 page | Available |
 
-Games use the graphics, sound and input of [DeltaEngine](https://github.com/strict-lang/DeltaEngine), which is being extended for each platform. Keep the Strict and DeltaEngine clones side by side.
+Games use the graphics, sound and input of DeltaEngine, which is being extended for each platform. Keep the Strict and DeltaEngine clones side by side.
 
 # Building from VS Code
 

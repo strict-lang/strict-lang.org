@@ -82,18 +82,18 @@ Operators are methods with an operator as their name. They work for your own typ
 	value >= other
 ```
 
-[`Examples/Register.strict`](https://github.com/strict-lang/Strict/blob/master/Examples/Register.strict) defines arithmetic for a type with three numbers:
+[`Examples/RegisterBank.strict`](https://github.com/strict-lang/Strict/blob/master/Examples/RegisterBank.strict) defines arithmetic for a type with three numbers:
 
 ```
 has RZero Number
 has ROne Number
 has RTwo Number
-+(other Register) Register
-	Register(0, 1, 2) + Register(1, 2, 3) is Register(1, 3, 5)
-	Register(RZero + other.RZero, ROne + other.ROne, RTwo + other.RTwo)
++(other RegisterBank) RegisterBank
+	RegisterBank(0, 1, 2) + RegisterBank(1, 2, 3) is RegisterBank(1, 3, 5)
+	RegisterBank(RZero + other.RZero, ROne + other.ROne, RTwo + other.RTwo)
 ```
 
-Now `Register(0, 1, 2) + Register(1, 2, 3)` calls this method.
+Now `RegisterBank(0, 1, 2) + RegisterBank(1, 2, 3)` calls this method.
 
 # Special methods
 

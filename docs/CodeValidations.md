@@ -13,7 +13,7 @@ strict check Examples
 
 Every issue is printed as `<File>.strict:line <N>: <Rule>: <detail>`. `strict check` then runs the unit tests of the files it checked. Mutation testing stays off for that step, as it does for `strict build`. The exit code is the number of issues.
 
-The validators are written in Strict, in the [`Validators`](https://github.com/strict-lang/Strict/tree/master/Validators) package. [`ValidateCheck`](https://github.com/strict-lang/Strict/blob/master/Validators/ValidateCheck.strict) runs [`TypeValidator`](https://github.com/strict-lang/Strict/blob/master/Validators/TypeValidator.strict), [`Limits`](https://github.com/strict-lang/Strict/blob/master/Validators/Limits.strict), [`Names`](https://github.com/strict-lang/Strict/blob/master/Validators/Names.strict), [`DroppedResults`](https://github.com/strict-lang/Strict/blob/master/Validators/DroppedResults.strict), [`LoopBodies`](https://github.com/strict-lang/Strict/blob/master/Validators/LoopBodies.strict) and [`MagicNumbers`](https://github.com/strict-lang/Strict/blob/master/Validators/MagicNumbers.strict) on each file. The [VS Code extension](GettingStarted.md#visual-studio-code) shows the issues in the editor.
+The validators are written in Strict, in the [`Validators`](https://github.com/strict-lang/Strict/tree/master/Validators) package. [`ValidateCheck`](https://github.com/strict-lang/Strict/blob/master/Validators/ValidateCheck.strict) runs [`TypeValidator`](https://github.com/strict-lang/Strict/blob/master/Validators/TypeValidator.strict), [`Limits`](https://github.com/strict-lang/Strict/blob/master/Validators/Limits.strict), [`Names`](https://github.com/strict-lang/Strict/blob/master/Validators/Names.strict), [`LoopBodies`](https://github.com/strict-lang/Strict/blob/master/Validators/LoopBodies.strict) and [`MagicNumbers`](https://github.com/strict-lang/Strict/blob/master/Validators/MagicNumbers.strict) on each file. The [VS Code extension](GettingStarted.md#visual-studio-code) shows the issues in the editor.
 
 # Type rules
 
@@ -99,7 +99,7 @@ Some rules are also applied while compiling a type, so `strict test` and `strict
 * A list or a text indexed with a value other than a `Number`, a `Byte` or a `Range`, or indexed with more than one argument, is `IndexMustBeNumber` (`others(name) indexes Numbers with a Text`, `others(name, 1) indexes Numbers with 2 arguments`).
 * A record returned where `Number`, `Text` or `Boolean` was declared, when that record has no member of the declared type, is `ReturnTypeMismatch` (`a F is returned for Number`). A list spelled as the plural of the declared type stays allowed, and so does a wrapper that has the member, such as a `Count` returned for `Number`. One element returned where a list is declared is the same rule.
 * A known type that has methods is treated as a trait: the argument must be that type or have it as a member. A member default that does not is `DefaultTypeMismatch` (`c Checker got a Plain, which has no Checker`).
-* Constants are folded, and [`Validators/ConstantCollapser`](https://github.com/strict-lang/Strict/blob/master/Validators/ConstantCollapser.strict) reduces constant subexpressions like `"5" to Number` to their value.
+* Constants are folded, and [`Bytecode/ConstantFolding`](https://github.com/strict-lang/Strict/blob/master/Bytecode/ConstantFolding.strict) reduces constant subexpressions like `"5" to Number` to their value.
 
 # Mutation testing
 

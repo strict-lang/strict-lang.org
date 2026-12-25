@@ -76,7 +76,7 @@ AddIfEven(current Number, next Number) Number
 		current
 ```
 
-More showcases are on the other pages: [FizzBuzz](If.md#block-if), [ArithmeticFunction](If.md#selector-if), [TemperatureConverter](Overview.md#a-first-look), [Fibonacci, RemoveParentheses and RemoveDuplicateWords](For.md) and [Register](Methods.md#operators-are-methods).
+More showcases are on the other pages: [FizzBuzz](If.md#block-if), [ArithmeticFunction](If.md#selector-if), [TemperatureConverter](Overview.md#a-first-look), [Fibonacci, RemoveParentheses and RemoveDuplicateWords](For.md) and [RegisterBank](Methods.md#operators-are-methods).
 
 # All examples
 
@@ -97,16 +97,15 @@ More showcases are on the other pages: [FizzBuzz](If.md#block-if), [ArithmeticFu
 - [`Grade`](https://github.com/strict-lang/Strict/blob/master/Examples/Algorithms/Grade.strict): turns a score into a letter grade with `if`/`else if`.
 - [`Greeter`](https://github.com/strict-lang/Strict/blob/master/Examples/Greeter.strict): returns and logs "Hello, X!".
 - [`HelloLogger`](https://github.com/strict-lang/Strict/blob/master/Examples/HelloLogger.strict): the minimal hello world, logs "Hi".
-- [`Instruction`](https://github.com/strict-lang/Strict/blob/master/Examples/Instruction.strict) and [`InstructionType`](https://github.com/strict-lang/Strict/blob/master/Examples/InstructionType.strict): a toy virtual machine instruction and an enum of its kinds.
+- [`Instruction`](https://github.com/strict-lang/Strict/blob/master/Examples/Instruction.strict): a toy virtual machine instruction.
 - [`LinkedListAnalyzer`](https://github.com/strict-lang/Strict/blob/master/Examples/Collections/LinkedListAnalyzer.strict): counts loop steps up to a maximum with a mutable counter.
 - [`MatchingLoopFinder`](https://github.com/strict-lang/Strict/blob/master/Examples/Collections/MatchingLoopFinder.strict): finds a matching loop bracket, from a Brainfuck interpreter kata.
-- [`Node`](https://github.com/strict-lang/Strict/blob/master/Examples/Node.strict): returns its number plus one.
 - [`NumberSummer`](https://github.com/strict-lang/Strict/blob/master/Examples/Algorithms/NumberSummer.strict): sums a list with a mutable total and logs it.
 - [`Pixel`](https://github.com/strict-lang/Strict/blob/master/Examples/Pixel.strict): an RGB pixel with `Brighten` and `Darken`.
 - [`Processor`](https://github.com/strict-lang/Strict/blob/master/Examples/Processor.strict): returns `true`, `false` or a text, showing a `Boolean or Text` return type.
 - [`PureAdder`](https://github.com/strict-lang/Strict/blob/master/Examples/PureAdder.strict): adds two numbers, the smallest pure function.
 - [`ReduceButGrow`](https://github.com/strict-lang/Strict/blob/master/Examples/Collections/ReduceButGrow.strict): multiplies all numbers of a list with `* value`.
-- [`Register`](https://github.com/strict-lang/Strict/blob/master/Examples/Register.strict): three numbers with `+`, `-`, `*` and `/` operator methods.
+- [`RegisterBank`](https://github.com/strict-lang/Strict/blob/master/Examples/RegisterBank.strict): three numbers with `+`, `-`, `*` and `/` operator methods.
 - [`RemoveDuplicateWords`](https://github.com/strict-lang/Strict/blob/master/Examples/Collections/RemoveDuplicateWords.strict): keeps the first occurrence of each text.
 - [`RemoveExclamation`](https://github.com/strict-lang/Strict/blob/master/Examples/Collections/RemoveExclamation.strict): removes every "!" from a text.
 - [`RemoveParentheses`](https://github.com/strict-lang/Strict/blob/master/Examples/Collections/RemoveParentheses.strict): removes parenthesized parts of a text with a mutable nesting counter.

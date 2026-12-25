@@ -77,7 +77,7 @@ Official Mojo and MAX examples from the [modular repository](https://github.com/
 | Sum of a list on the GPU | 125 lines (`gpu-functions/reduction.mojo`) | 4 lines (`Sum` in [List.strict](https://github.com/strict-lang/Strict/blob/master/List.strict)) |
 | Change every pixel of an image | 72 lines, grayscale (`gpu-functions/grayscale.mojo`) | 11 lines, brightness ([AdjustBrightness.strict](https://github.com/strict-lang/Strict/blob/master/ImageProcessing/AdjustBrightness.strict)) |
 | Matrix product | 68 lines, any size on the GPU (`gpu-functions/naive_matrix_multiplication.mojo`) | 10 lines, 4x4 only (`*` in [Matrix.strict](https://github.com/strict-lang/Strict/blob/master/Math/Matrix.strict)) |
-| Mandelbrot image on the GPU | 70 lines (`gpu-functions/mandelbrot.mojo`) | [FractalZoomer](https://github.com/strict-lang/DeltaEngine/tree/main/Games/FractalZoomer) is a whole zoomer, not comparable in length |
+| Mandelbrot image on the GPU | 70 lines (`gpu-functions/mandelbrot.mojo`) | FractalZoomer is a whole zoomer, not comparable in length |
 
 The samples are not identical: the Mojo complex type has 31 methods (division, in place operators, mixing with numbers), the Strict one 8, and the Mojo examples print their results. Shorter code says nothing about speed, that is measured [below](#measured-speed).
 

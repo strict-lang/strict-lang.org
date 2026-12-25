@@ -5,7 +5,7 @@ title: Grammar
 
 Strict is easy to read and write, and there is usually only one way to do things. Lines don't end with special characters. Blocks are indented with tabs and have no start or end markers or brackets, like in Python. Every line is an expression, and a line that stands on its own has to be true, otherwise execution and even compilation stop at that point. Callers can evaluate these expressions as checks, which is how tests work: every method starts with checks that call the method itself and must be true.
 
-The grammar below, in [Extended Backus-Naur form](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form), is informational. It is not used to generate the tokenizer or the parser, which are written in Strict ([`Expressions/Syntax/Tokenizer.strict`](https://github.com/strict-lang/Strict/blob/master/Expressions/Syntax/Tokenizer.strict), [`Expressions/Syntax/SyntaxParser.strict`](https://github.com/strict-lang/Strict/blob/master/Expressions/Syntax/SyntaxParser.strict) and [`Expressions/Syntax/StatementParser.strict`](https://github.com/strict-lang/Strict/blob/master/Expressions/Syntax/StatementParser.strict)). It is useful for syntax highlighters like TextMate (`.tmLanguage`) for Visual Studio Code, Sublime or Atom.
+The grammar below, in [Extended Backus-Naur form](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form), is informational. It is not used to generate the tokenizer or the parser, which are written in Strict ([`Expressions/Syntax/Tokenizer.strict`](https://github.com/strict-lang/Strict/blob/master/Expressions/Syntax/Tokenizer.strict), [`Expressions/Syntax/Parser.strict`](https://github.com/strict-lang/Strict/blob/master/Expressions/Syntax/Parser.strict) and [`Expressions/Syntax/StatementParser.strict`](https://github.com/strict-lang/Strict/blob/master/Expressions/Syntax/StatementParser.strict)). It is useful for syntax highlighters like TextMate (`.tmLanguage`) for Visual Studio Code, Sublime or Atom.
 
 ```text
 NUMBER        := '-'? [0-9]+ ('.' [0-9]+)? ([eE] ('+' | '-')? [0-9]+)?
@@ -61,7 +61,7 @@ An assignment with no keyword is a let. `total = input + 5` defines `total` and 
 
 | File | What it is for |
 |------|----------------|
-| [Strict.ebnf](/Strict.ebnf) | The grammar above. It comes from the C# implementation (`Strict.Grammar` on the [`dotnet` branch](https://github.com/strict-lang/Strict/tree/dotnet)) and isn't maintained anymore, but it is still mostly correct. |
+| [Strict.ebnf](/Strict.ebnf) | The grammar above. It comes from the C# implementation (`Strict.Grammar` on the former `dotnet` branch) and isn't maintained anymore, but it is still mostly correct. |
 | [Strict.tmLanguage](/Strict.tmLanguage) | TextMate grammar, used by the [VS Code extension](GettingStarted.md#visual-studio-code). It also works in Sublime Text and other editors that read TextMate grammars. |
 | [Strict.iro](/Strict.iro) | Source of the TextMate grammar for [Iro](https://eeyo.io/iro/), which also generates highlighters for Atom, Ace, Pygments, Rouge and more. |
 | [Strict_udl.xml](/Strict_udl.xml) | Notepad++ user-defined language. Import it with *Language → User Defined Language → Define your language… → Import*. |

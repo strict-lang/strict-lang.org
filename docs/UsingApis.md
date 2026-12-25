@@ -11,7 +11,7 @@ External code is a black box. Strict can call it, but it can't understand it, so
 
 Strict calls external native implementations through a **trait**, a type with method headers but no bodies. A host application can also call Strict through a generated library interface. The integration boundary stays small so the logic remains easy to test in [VS Code](VSCode.md).
 
-[`ImageProcessing/ImageLoader.strict`](https://github.com/strict-lang/Strict/blob/master/ImageProcessing/ImageLoader.strict) is such a trait:
+An `ImageLoader` trait looks like this:
 
 ```
 from(path)
@@ -79,12 +79,12 @@ The usual database design, done the clean TDD way:
 
 That still doesn't say what goes into MyProject.Database or which other projects need it. Database code is easy to find, but this leads to a lot of messes. Every project and type that stores anything has to include the whole MyProject.Database project with all its types and dependencies, even if it only cares about one or two types in there.
 
-[Structure based on intent](https://pasztor.at/blog/structure-based-on-intent) means structuring types by where they are used and needed, not by "database", "controllers", "models" and so on. Uncle Bob explains this in a [great talk](https://www.youtube.com/watch?v=HhNIttd87xs), and some Clean Coders episodes cover it too. [Talking to the External World](https://ebi.readthedocs.io/en/latest/external.html), from the Entity-Boundary-Interactor docs used in Go and Elixir, is a good read too.
+Structure based on intent means structuring types by where they are used and needed, not by "database", "controllers", "models" and so on. Uncle Bob explains this in a [great talk](https://www.youtube.com/watch?v=HhNIttd87xs), and some Clean Coders episodes cover it too. [Talking to the External World](https://ebi.readthedocs.io/en/latest/external.html), from the Entity-Boundary-Interactor docs used in Go and Elixir, is a good read too.
 
 In Strict, the first step is to make the external library as simple to use as possible: a small trait, implemented once and well tested. Then design the packages by use case, like `MyProject/ImageProcessing` or `MyProject/Robotics`. Tests are built into every method, and mocks are just other types implementing the same trait.
 
 # Useful links
 
 - [Microservices](Microservices.md)
-- [Functional Object Oriented Programming: FP and OOP working well together](https://pasztor.at/blog/functional-object-oriented-programming)
-- [One Controller One Action](https://pasztor.at/blog/one-controller-one-action)
+- Functional Object Oriented Programming: FP and OOP working well together
+- One Controller One Action
