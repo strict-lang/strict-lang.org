@@ -14,7 +14,7 @@ git clone https://github.com/strict-lang/Strict
 Strict\Compiler\Bootstrap.cmd            # or: sh Strict/Compiler/bootstrap.sh, creates strict(.exe)
                                          # then put the Strict folder on your PATH
 mkdir Kata && cd Kata                    # your project, can be anywhere
-strict MyKata.strict                     # run the Run method on the Strict VM
+strict MyKata.strict                     # build if outdated and run natively
 strict test MyKata.strict                # tests, then mutation testing
 strict check .                           # the style rules, as errors
 ```

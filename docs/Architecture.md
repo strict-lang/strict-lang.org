@@ -17,7 +17,7 @@ This is a substantial real-world Strict application: open it in [VS Code](VSCode
 | [`Expressions`](#expressions) | Tokenizer, syntax tree, statements, header tokens, type shapes, known types, and type inference over all packages |
 | [`Validators`](#validators) | Unused and never-changed variables, names, magic numbers, loop rules, constant folding, limits (`ValidateCheck` behind `strict check`) |
 | [`Bytecode`](#bytecode) | Compiles a type into register-based instructions (`FileCompiler`), inlines constants, removes tests, links used types, writes `.strictbinary` |
-| [`Runtime`](#runtime) | The Strict VM that runs those instructions (`Execute` behind `strict <file>` and `strict test`) and mutation testing |
+| [`Runtime`](#runtime) | The Strict VM that runs those instructions (`Execute` behind `strict run` and `strict test`) and mutation testing |
 | [`Compiler`](#compiler) | `NativeBuild` behind `strict build`: instructions to MLIR, the native runtime (texts, lists, files, processes, collector), then `mlir-opt`, `mlir-translate` and `clang`, plus [`Compiler/Strict.strict`](https://github.com/strict-lang/Strict/blob/master/Compiler/Strict.strict) and [`Compiler/Command.strict`](https://github.com/strict-lang/Strict/blob/master/Compiler/Command.strict) for the `strict` command |
 | [VS Code extension](#tools) | Edit, test, check and run `.strict` files, all through `strict` |
 
@@ -26,7 +26,7 @@ This is a substantial real-world Strict application: open it in [VS Code](VSCode
 1. **[`SourceFiles`](https://github.com/strict-lang/Strict/blob/master/Bytecode/Linking/SourceFiles.strict)** collects the `.strict` files of the current folder and its sub folders, then the base types and packages next to `strict.exe`, see [how strict finds types](GettingStarted.md#6-how-strict-finds-types).
 2. **[`Expressions`](#expressions)** reads type shapes and method headers, parses each method body into a syntax tree, and infers the type of every expression across all packages.
 3. **[`Bytecode`](#bytecode)** compiles the entry type into register-based instructions. Constants are inlined and folded, inline tests are removed (or collected into a `$Tests` method for `strict test`), and the [`Linker`](https://github.com/strict-lang/Strict/blob/master/Bytecode/Linking/Linker.strict) adds only the methods of other types that are actually called.
-4. Then either **[`Runtime`](#runtime)** runs the instructions on the Strict VM (`strict <file>` and `strict test`), or **[`Compiler`](#compiler)** translates them into one MLIR module, appends the handwritten native runtime and lowers everything to an executable (`strict build`).
+4. Then either **[`Runtime`](#runtime)** runs the instructions on the Strict VM (`strict run` and `strict test`), or **[`Compiler`](#compiler)** translates them into one MLIR module, appends the handwritten native runtime and lowers everything to an executable (`strict <file>` and `strict build`).
 
 Only code that is actually called is parsed, validated, tested and executed. This is what makes it possible to generate huge amounts of code and discard what isn't needed or doesn't work almost immediately.
 
@@ -144,7 +144,7 @@ Successful tests write a `.strictbinary` cache. Source and test-read file timest
 
 # Runtime
 
-[`Runtime`](https://github.com/strict-lang/Strict/tree/master/Runtime) is the Strict VM. It runs the instructions that `FileCompiler` produces, using slot-based frames and values. `strict <file>` and `strict test` call [`Execute`](https://github.com/strict-lang/Strict/blob/master/Runtime/Execute.strict).
+[`Runtime`](https://github.com/strict-lang/Strict/tree/master/Runtime) is the Strict VM. It runs the instructions that `FileCompiler` produces, using slot-based frames and values. `strict run` and `strict test` call [`Execute`](https://github.com/strict-lang/Strict/blob/master/Runtime/Execute.strict).
 
 - [`Execute`](https://github.com/strict-lang/Strict/blob/master/Runtime/Execute.strict): compiles a file, checks that it has a `Run` method, converts the command-line numbers, and launches the machine or runs the tests.
 - [`Machine`](https://github.com/strict-lang/Strict/blob/master/Runtime/Machine.strict): the VM core. Finds methods, binds members and parameters, and steps through the instructions, handling calls, indexing, printing and field loads.
@@ -196,7 +196,7 @@ Successful tests write a `.strictbinary` cache. Source and test-read file timest
 
 **Native optimizations and packages**
 
-The default **fast** build uses `-O2`; `strict build <file> small` uses `-Os` for both the program and C natives. The compiler and generated `Release` builds are smaller, and `small` can shrink them further at the cost of up to 20% slower execution on demanding paths. [Getting Started](GettingStarted.md#choose-speed-or-a-smaller-build) explains the commands and release files. GPU code is emitted as companion `.ptx` files rather than embedded in the executable.
+Native builds use `-O2` for both the program and C natives; add `fast` for a quick CPU-only local build without a `Release` folder. [Getting Started](GettingStarted.md#build-modes) explains the commands and release files. GPU code is emitted as companion `.ptx` files rather than embedded in the executable.
 
 [SIMD, packed numeric rows, CPU worker pools and NVIDIA PTX kernels](Concurrency.md) accelerate eligible numeric loops. [Neural-network and machine-learning programs](MachineLearning.md) are working workloads for these paths. Ordinary `Number` values remain doubles; [stepped decimals](Decimals.md) use exact integer step counts. GPU-resident intermediate values and graph replay support larger inference workloads.
 
@@ -208,7 +208,7 @@ The default **fast** build uses `-O2`; `strict build <file> small` uses `-Os` fo
 - [`NativeRuntimeWindows.mlir`](https://github.com/strict-lang/Strict/blob/master/Compiler/NativeRuntimeWindows.mlir): Windows memory, directories, temporary files and processes.
 - [`NativeRuntimeLinux.mlir`](https://github.com/strict-lang/Strict/blob/master/Compiler/NativeRuntimeLinux.mlir): Linux memory, directories, temporary files and processes.
 
-**Bootstrapping.** `Compiler/Bootstrap.mlir` is `Cli/Strict.strict` compiled by itself. `Compiler/Bootstrap.cmd` (Windows) and `Compiler/bootstrap.sh` (Linux) combine it with the native runtime and build `strict.exe` (Linux: `strict`) in the repository root with just the LLVM tools, see [Getting Started](GettingStarted.md#3-bootstrap-strict).
+**Bootstrapping.** `Compiler/Bootstrap.mlir` is `Compiler/Strict.strict` compiled by itself. `Compiler/Bootstrap.cmd` (Windows) and `Compiler/bootstrap.sh` (Linux) combine it with the native runtime and build `strict.exe` (Linux: `strict`) in the repository root with just the LLVM tools, see [Getting Started](GettingStarted.md#3-bootstrap-strict).
 
 # Shared libraries
 

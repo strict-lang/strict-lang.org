@@ -15,7 +15,7 @@ strict build NeuralNetworks/Training/Iris.strict
 strict build MachineLearning/IrisClassifiers.strict
 ```
 
-Run the resulting executable next to each source file to try it. Small programs can also run on the VM with `strict NeuralNetworks/Training/Xor.strict`.
+Run the resulting executable next to each source file to try it. Small programs can also run on the VM with `strict run NeuralNetworks/Training/Xor.strict`.
 
 | Example | What it demonstrates |
 |---------|----------------------|

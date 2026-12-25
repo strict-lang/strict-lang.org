@@ -3,7 +3,7 @@ id: Platforms
 title: Platforms
 ---
 
-The same `.strict` code builds for Windows, Linux, macOS, iOS, Android and the web. `strict build <file> <platform>` runs the tests first and only builds when they pass, see [Getting Started](GettingStarted.md#5-commands) for all commands and the `small` option.
+The same `.strict` code builds for Windows, Linux, macOS, iOS, Android and the web. `strict build <file> <platform>` runs the tests first and only builds when they pass, see [Getting Started](GettingStarted.md#5-commands) for all commands.
 
 | Platform | Command | Output | Status |
 |----------|---------|--------|--------|
@@ -18,7 +18,7 @@ Games use the graphics, sound and input of DeltaEngine, which is being extended 
 
 # Building from VS Code
 
-**Strict: Build for Platform...** (the package icon above a `.strict` file, or the context menu) lists Web, Android and the platforms your machine can build (Windows and Windows + Linux on Windows, Linux or macOS elsewhere) and runs the same command with one click. iOS is not in the list yet, use the command line.
+**Strict: Build for Platform...** (the package icon above a `.strict` file, or the context menu) lists Web, Web (Fast Edit), Android, Fast (CPU only), Library (Shared + C#), and the native platforms your machine can build (Windows and Windows + Linux on Windows, Linux on Linux, macOS and iOS on macOS) and runs the same command with one click.
 
 | Setting | Meaning |
 |---------|---------|
@@ -79,7 +79,7 @@ Still being implemented: **Build Android Package** creating an `.apk` or `.aab`,
 strict build Game.strict ios
 ```
 
-Builds the arm64 static archive `Release/iOS/Game.ios.a` (iOS 15.0 and newer, device only, no Simulator yet) plus `Release/iOS/Content`. The archive exports `int strict_main(int argc, char **argv)`; UIKit keeps the app's `main` and lifecycle. It is an input to an Xcode app target, not a signed app or IPA.
+Builds the arm64 static archive `Release/iOS/Game.ios.a` (iOS 15.0 and newer; add `simulator` for the iOS Simulator on a Mac: `strict build Game.strict ios simulator`) plus `Release/iOS/Content`. The archive exports `int strict_main(int argc, char **argv)`; UIKit keeps the app's `main` and lifecycle. It is an input to an Xcode app target, not a signed app or IPA.
 
 Setup:
 

@@ -24,7 +24,7 @@ The repository is the compiler and the standard library at the same time. Any fo
 
 # 2. Install the toolchain
 
-`strict` emits [MLIR](https://mlir.llvm.org/) and uses LLVM to turn it into native executables (23.1.3 on Windows, 22.1.0 on Linux). It needs these tools:
+`strict` emits [MLIR](https://mlir.llvm.org/) and uses LLVM 23.1.3 to turn it into native executables. It needs these tools:
 
 * `mlir-opt` and `mlir-translate` (LLVM MLIR). On Windows, use the MSYS2 ucrt64 package `mingw-w64-ucrt-x86_64-mlir`.
 * `clang` of the same LLVM version, since `clang` must read the LLVM IR that `mlir-translate` writes.
@@ -33,9 +33,9 @@ The repository is the compiler and the standard library at the same time. Any fo
 You don't have to install anything by hand. When a tool is missing, `strict build` says so and starts the installation:
 
 * On Windows it opens a new window with `winget install MSYS2.MSYS2`, `pacman -U` of the MSYS2 MLIR and LLVM 23.1.3 packages (with the gcc 16 runtime libraries they need) and `winget install LLVM.LLVM --version 23.1.3`.
-* On Linux it downloads the LLVM 22.1.0 release archive into `Tools/`.
+* On Linux it downloads the LLVM 23.1.3 release archive into `Tools/`.
 
-Tools are found on the `PATH`, in `C:/msys64/ucrt64/bin`, in `C:/Program Files/LLVM/bin`, or in `Tools/LLVM-22.1.0-Linux-X64/bin`.
+Tools are found on the `PATH`, in `C:/msys64/ucrt64/bin`, in `C:/Program Files/LLVM/bin`, or in `Tools/LLVM-23.1.3-Linux-X64/bin`.
 
 # 3. Bootstrap strict
 
@@ -49,7 +49,7 @@ sh Compiler/bootstrap.sh      # Linux, creates strict in the Strict folder
 From now on `strict` can build itself from its own `.strict` sources:
 
 ```sh
-strict build Cli/Strict.strict
+strict build Compiler/Strict.strict
 ```
 
 On Windows the compiler links `strict.new.exe`, swaps it into place and keeps the running executable as `strict.old.exe` until the next build.
@@ -83,7 +83,8 @@ strict version    # prints the version and build date
 Without a command, `strict` runs the file, like `python file.py`:
 
 ```sh
-strict Examples/Sum.strict 5 10 20   # run the Run method on the Strict VM, prints 35
+strict Examples/Sum.strict 5 10 20   # build if outdated and run natively, prints 35
+strict run -c 'logger.Log(1 + 2)'    # run inline lines on the Strict VM
 strict test Examples/Sum.strict      # run the inline tests of every method on the Strict VM
 strict check Examples                # validate a folder (type rules, unused members, limits)
 strict build Examples/Sum.strict     # run the tests, then build a native executable
@@ -91,7 +92,8 @@ strict build Examples/Sum.strict     # run the tests, then build a native execut
 
 | Command | What it does | Exit code |
 |---------|--------------|-----------|
-| `strict <file> [arguments]` | Compiles the file to bytecode and runs its `Run` method on the Strict VM. This is the fastest way to run code, everything stays in memory and no native code is involved. Arguments are passed to `Run` as numbers. A type without a `Run` method runs all its tests instead. | 0 |
+| `strict <file> [arguments]` | Runs the program natively, building it first when missing or outdated. A type without a `Run` method builds and runs its native tests instead (cached when unchanged). | 0 (1 on unhandled Error) |
+| `strict run <file> [arguments]` | Runs a single `.strict` script file on the Strict VM (`strict run -c <code>` runs inline lines without writing a file). | 0 |
 | `strict test <file or folder>` | Runs inline tests on the Strict VM, then [mutation testing](Tests.md#mutation-testing) of the tested methods. A folder includes its package subfolders. Prints test locations and timings, or a cached result when nothing changed. | number of failed tests |
 | `strict test <file> lines` | Builds and runs tests natively, then reports execution counts, total time and self time per source line. Requires the native toolchain. | number of failed tests, nonzero on build failure |
 | `strict test <file> values` | Runs tests on the VM and reports executed-line hit counts and recorded values for editor feedback. | number of failed tests |
@@ -107,16 +109,9 @@ strict build Examples/Sum.strict     # run the tests, then build a native execut
 
 Wrong usage or a missing file returns exit code 2.
 
-## Choose speed or a smaller build
+## Build modes
 
-Native builds default to **fast**, using `-O2` for the program and its package-local C code. Add `small` to optimize both for size with `-Os`:
-
-```sh
-strict build Examples/Sum.strict small
-strict build Examples/Sum.strict windows small
-```
-
-`strict.exe` and generated `Release` builds are smaller now, with `small` offering a further reduction. The tradeoff is up to **20% slower execution on some demanding paths**; keep the default for workloads where speed matters and measure your application before choosing.
+Native builds default to `-O2` for the program and its package-local C code. Add `fast` (`strict build Examples/Sum.strict fast`) for a quick local build that runs GPU loops on the CPU and skips the `Release` folder, or `web edit` (`strict build Game.strict web edit`) for a fast unoptimized browser build while iterating.
 
 Windowed `Run` programs build into a persistent `Release` folder. Existing content stays between builds; a project's `ContentBuild.strict` prepares `Release/Content`, or content is copied incrementally. GPU builds also produce `.ptx` files beside the executable: ship those files with it to retain GPU execution.
 

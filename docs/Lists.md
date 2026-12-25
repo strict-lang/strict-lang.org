@@ -177,4 +177,4 @@ prices.Add("Apple", 2)
 prices("Apple") = 3
 ```
 
-`Add` rejects duplicate keys; indexed assignment updates the mapped value. A mutating call used as a statement must target a `mutable` variable, otherwise it is a `MutatingCallNeedsMutableVariable` error.
+`Add` rejects duplicate keys; indexed assignment updates the mapped value. A mutating call used as a statement must target a `mutable` variable, otherwise it is a `ChangingCallNeedsMutableVariable` error.

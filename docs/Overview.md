@@ -99,7 +99,7 @@ The flip side: when a new feature, a design change or a new limit comes in, all 
 * **A much richer editor:** SCrunch test results, source-line values, coverage and timings; semantic highlighting, hover, completion and F12 navigation.
 * **Libraries and exact values:** native C/C# interop, generated bindings and stepped decimals that stay exact as C# `decimal` parameters and results.
 * **Local inference:** Qwen3-8B Q4_K_M at 181 decode tokens/second on an RTX 4090, up to 2,357 aggregate tokens/second across 32 sequences, Qwen3-Coder-30B-A3B at 210 decode tokens/second, and Qwen3.8 27B and Brilliance 50X at 55.4 and 45.3 tokens/second (84 for the 27B and 182 for Qwen3.5 9B with MTP drafts). [Measurements and conditions](MachineLearning.md) separate decode, prefill and batching.
-* **Memory and build size:** generational collection, deferred reference counting and allocation reuse are implemented. Native `Vector2` and `Size` pack two 32-bit floats into one slot, and types like `Vector3` and `Quaternion` use flat packed blocks. Smaller compiler and `Release` builds can shrink further with `strict build <file> small`; fast remains the default, since size optimization can cost up to 20% execution speed on demanding paths.
+* **Memory and build size:** generational collection, deferred reference counting and allocation reuse are implemented. Native `Vector2` and `Size` pack two 32-bit floats into one slot, and types like `Vector3` and `Quaternion` use flat packed blocks.
 * **Real applications:** the growing DeltaEngine game collection, SoulCraft, website logic and the compiler itself are all driving development.
 
 See the [October 16 update](/blog/2026/10/16/strict-live-feedback-qwen3-and-interop) for the full story.

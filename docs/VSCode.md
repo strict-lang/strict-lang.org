@@ -75,7 +75,7 @@ Quick fixes explain and repair rule violations. Formatting keeps the canonical s
 
 The Testing view records durations by method and type. **SCrunch: Show Slowest Tests** opens the tests that need attention. **Run with Coverage** adds execution counts and native total/self times to implementation lines, making a hot loop visible where you can change it.
 
-Fast repeated feedback uses `.strictbinary` caches for unchanged code. A cached result is labeled `cached`; **SCrunch: Time All Tests (without cache)** measures fresh executions. Coverage and native builds use the native toolchain, so their build time is different from the normal save-and-test cycle.
+Fast repeated feedback uses `.strictbinary` caches for unchanged code. A cached result is labeled `cached`; **SCrunch: Time All Tests** runs tests across the workspace while reusing valid caches. Coverage and native builds use the native toolchain, so their build time is different from the normal save-and-test cycle.
 
 # Run, build and reuse your code
 

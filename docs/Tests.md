@@ -127,13 +127,13 @@ Mutation runs can't write or delete files, open sockets or run tools, so a mutan
 
 # Folder tests, caches and profiling
 
-`strict test Examples` tests a folder and its package subfolders. Successful tests write `Name.strictbinary` next to the source, containing the bytecode of used types and references to matching caches in the same package. Running, testing and building reuse this bytecode while its tracked inputs are unchanged. Inputs include source files and files read by tests through `Process.FilesRead`; replacing `strict.exe` alone does not invalidate the cache. A cached test result does not measure a fresh execution.
+`strict test Examples` tests a folder and its package subfolders. Successful tests write `obj/Name.strictbinary`, containing the bytecode of used types and references to matching caches in the same package. Running, testing and building reuse this bytecode while its tracked inputs are unchanged. Inputs include source files, files read by tests through `Process.FilesRead`, and compiler changes. A cached test result does not measure a fresh execution.
 
 ```sh
 strict test Examples/Algorithms/FizzBuzz.strict lines
 ```
 
-The `lines` option builds and runs tests natively. It reports how often each source line ran, its total time including callees, and its self time excluding them. It needs the LLVM tools and has native-build overhead. VS Code exposes it as **Run with Coverage** and marks slow lines. **SCrunch: Time All Tests (without cache)** forces fresh test timings.
+The `lines` option builds and runs tests natively. It reports how often each source line ran, its total time including callees, and its self time excluding them. It needs the LLVM tools and has native-build overhead. VS Code exposes it as **Run with Coverage** and marks slow lines. **SCrunch: Time All Tests** runs tests across the workspace while reusing valid caches (`strict test <folder> full` clears caches).
 
 # Values on executed lines
 
@@ -167,4 +167,4 @@ All tests run in the Strict VM. It is not as fast as the generated native code (
 
 Every test should run in a few milliseconds. Slow or external things like files, the network or processes belong behind a trait or a type that can be replaced in tests. [`Process.strict`](https://github.com/strict-lang/Strict/blob/master/Process.strict) and [`Directory.strict`](https://github.com/strict-lang/Strict/blob/master/Directory.strict) are examples: their bodies are implemented by the native runtime, and the code using them is tested with values instead.
 
-Fast tests are also what makes [mutation testing](#mutation-testing) possible: every mutant runs the tests of its type again, so a 1 ms test runs thousands of times per file. A unit test may take 100 ms at most (`TestDurationMustNotExceedHundredMilliseconds`), mark integration tests with `Slow(ReturnType)`.
+Fast tests are also what makes [mutation testing](#mutation-testing) possible: every mutant runs the tests of its type again, so a 1 ms test runs thousands of times per file. A unit test may take 200 ms of test-thread CPU time at most; mark integration tests with a trailing `slow` modifier (`Method ReturnType slow`).

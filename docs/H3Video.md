@@ -56,7 +56,7 @@ The first video also starts a backend that loads the text encoder (6–10 s), th
 
 # H3 Image
 
-`H3Image.exe` (also in StrictGen) generates and edits images with MiniMax H3 Image. It keeps the 32B text encoder, H3 Image and its VAE loaded in a backend. Text to image with the 6 distilled steps of ComfyUI's H3 Image template on the RTX 4090, warm, a new prompt every run, seconds from the prompt to the saved image (text encoding, sampling, VAE decode, save) on the same GPU and model files:
+`H3Image.exe` (also in StrictComfy) generates and edits images with MiniMax H3 Image. It keeps the 32B text encoder, H3 Image and its VAE loaded in a backend. Text to image with the 6 distilled steps of ComfyUI's H3 Image template on the RTX 4090, warm, a new prompt every run, seconds from the prompt to the saved image (text encoding, sampling, VAE decode, save) on the same GPU and model files:
 
 | Size | `H3Image` | ComfyUI's H3 Image template | Faster |
 |---|---:|---:|---:|
