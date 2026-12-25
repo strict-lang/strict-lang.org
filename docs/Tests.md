@@ -59,7 +59,7 @@ Test failed: Squares(1, 2, 3).Squared is (1, 4, 9) in Squared at Kata/Squares.st
 
 The exit code is the number of failed tests, so it plugs straight into any build script or CI. After the tests pass, `strict test` also runs [mutation testing](#mutation-testing) on the methods of the file, so passing tests alone are not enough: they also have to notice when the code changes. `strict test <file> unit` runs only the tests.
 
-`strict build` runs the same tests before it builds anything, and a failing test stops the build. For a type without a `Run` method, `strict build Character.strict` compiles the tests natively into `Character.test.exe`. Its exit code is the number of failed tests too, this is how the native code generator is tested.
+`strict build <file>` passes cached or current unit tests before building, and a failing test stops the build. For a type without a `Run` method, `strict build Character.strict` builds and runs its tests natively in `obj/Character.test.exe`. Its exit code is the number of failed tests too, this is how the native code generator is tested. In the Strict repo, plain `strict build` after `git pull` builds pushed compiler sources fast without tests, while `strict build full` rebuilds only the current folder completely with all tests and checks (no `strict` command touches another repository).
 
 The [VS Code extension](GettingStarted.md#visual-studio-code) runs `strict test` for every file when a folder opens and again on every save, and shows the results as green and red dots next to the tests.
 
@@ -111,6 +111,8 @@ When you don't want to wait for mutants on the command line:
 | `strict test <type or package> unit` | unit tests, cached | no |
 | `strict test <package folder> full` | everything again: `obj/` caches removed, Slow and CI tests included | all mutants |
 | `strict build <file>` | unit tests, Slow ones skipped | no |
+| `strict build` (Strict repo after pull) | none (fast incremental rebuild of pushed sources) | no |
+| `strict build full` (Strict repo) | all tests and checks of the current folder only | yes |
 | `strict build <file> fast` | none | no |
 
 `strict build <file> fast` is the quickest build possible: no tests, no GPU kernels (GPU loops run on the CPU) and no `Release` folder. It is great for quick iterations and small tools, not for a complex game or app or anything that needs its GPU kernels. Running LLMs or diffusion models with billions of parameters on the CPU is no fun.

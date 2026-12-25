@@ -49,10 +49,11 @@ sh Compiler/bootstrap.sh      # Linux, creates strict in the Strict folder
 From now on `strict` can build itself from its own `.strict` sources:
 
 ```sh
-strict build Compiler/Strict.strict
+strict build              # after git pull: fast incremental rebuild without tests (replaces strict.exe when sources are as pushed)
+strict build full         # rebuilds only the current folder completely with all tests and checks
 ```
 
-On Windows the compiler links `strict.new.exe`, swaps it into place and keeps the running executable as `strict.old.exe` until the next build.
+With local edits or a local commit, `strict build` checks the changed files and leaves `strict.new.exe`; only `strict build full` replaces `strict.exe` then. No `strict` command builds, checks or reads another repository. On Windows the compiler links `strict.new.exe`, swaps it into place and keeps the running executable as `strict.old.exe` until the next build.
 
 Running this twice gives byte-identical output. `strict` is a fixpoint of itself.
 
@@ -87,7 +88,7 @@ strict Examples/Sum.strict 5 10 20   # build if outdated and run natively, print
 strict run -c 'logger.Log(1 + 2)'    # run inline lines on the Strict VM
 strict test Examples/Sum.strict      # run the inline tests of every method on the Strict VM
 strict check Examples                # validate a folder (type rules, unused members, limits)
-strict build Examples/Sum.strict     # run the tests, then build a native executable
+strict build Examples/Sum.strict     # pass cached or current unit tests, then build a native executable
 ```
 
 | Command | What it does | Exit code |
@@ -104,7 +105,7 @@ strict build Examples/Sum.strict     # run the tests, then build a native execut
 | `strict format <file>` | Prints the canonical source to standard output; it does not overwrite the file. | 0 on success, nonzero on parsing failure |
 | `strict update .` | Refreshes copied packages from their `.origin` sources. Run this inside your project folder. | 0 on success |
 | `strict check <folder>` | Runs the [validators](CodeValidations.md) on every `.strict` file in the folder and its package subfolders. | number of validation issues |
-| `strict build <file>` | Runs the tests first. If they pass, it compiles the type and every type it uses into MLIR, lowers it with `mlir-opt` and `mlir-translate`, and `clang` links `Name.exe` (Windows) or `Name` (Linux) next to the `.strict` file. On Windows it also builds the Linux executable through WSL. The executable and its `.mlir` are kept, the other tool files are removed. A type without a `Run` method builds its tests into `Name.test.exe` instead, whose exit code is the number of failed tests. | number of failed tests, 1 if the native build failed |
+| `strict build <file>` | Passes cached or current unit tests, then compiles `Name.exe` (Windows) or `Name` (Linux) next to the `.strict` file (or builds and runs `obj/Name.test.exe` for a type without `Run`). Add `full` (`strict build <file> full`) to clear `obj/` caches and rebuild everything. In the Strict repo, plain `strict build` after `git pull` rebuilds pushed sources incrementally without tests, and `strict build full` rebuilds only the current folder completely with all tests and checks (no `strict` command touches another repository). | number of failed tests, nonzero on build failure |
 | `strict version` | Prints the version number and when this `strict` was built. | 0 |
 
 Wrong usage or a missing file returns exit code 2.

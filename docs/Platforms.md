@@ -3,7 +3,7 @@ id: Platforms
 title: Platforms
 ---
 
-The same `.strict` code builds for Windows, Linux, macOS, iOS, Android and the web. `strict build <file> <platform>` runs the tests first and only builds when they pass, see [Getting Started](GettingStarted.md#5-commands) for all commands.
+The same `.strict` code builds for Windows, Linux, macOS, iOS, Android and the web. `strict build <file> <platform>` checks every test and validator of the folder before building a release (in the Strict repo, plain `strict build` after `git pull` builds pushed sources fast without tests, and `strict build full` rebuilds only the current folder completely with all tests and checks, never touching another repository), see [Getting Started](GettingStarted.md#5-commands) for all commands.
 
 | Platform | Command | Output | Status |
 |----------|---------|--------|--------|
