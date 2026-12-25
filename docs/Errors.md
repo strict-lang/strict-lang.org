@@ -58,11 +58,9 @@ Keep the result, check it, then use the normal value. From [`Examples/ErrorHandl
 ```
 Checked Number
 	ErrorHandling(5).Checked is 10
-	ErrorHandling(0).Checked is 0
+	ErrorHandling(0).Checked is Error("NotDoubled")
 	found = Found
-	if found is Error
-		return 0
-	found * 2
+	found is Error then Error("NotDoubled") else found * 2
 ```
 
 `is Error` matches any error; `is Missing` or `is Error("Missing")` matches a named one. `found is in (Missing, Error("Other"))` matches several. Inside `if found is Error`, `found` is treated as an Error, so `found.Name` and `found to Text` are available.

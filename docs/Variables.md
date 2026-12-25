@@ -61,7 +61,7 @@ A local that does not change has no keyword. The line `fraction = value % 1` is 
 Floor Number
 	1.Floor is 1
 	2.4.Floor is 2
-	(0 - 2.4).Floor is -3
+	-2.4.Floor is -3
 	0.1.Floor is 0
 	fraction = value % 1
 	fraction < 0 then value - fraction - 1 else value - fraction
@@ -88,10 +88,12 @@ The compiler checks the rules for you. A variable that is never used, a `mutable
 A plain assignment is a let and is calculated once: `total = input + 5`. A computed name has parameters and is evaluated again whenever it is used:
 
 ```
-mutable position = 3
-next(add = 1) = position + add
-next is 4
-next(2) is 5
+Step Number
+	Step is 5
+	mutable position = 3
+	next(add = 1) = position + add
+	position = next
+	next
 ```
 
 A type can expose a computed method the same way: `Area = Width * Height` infers its return type. See [`Examples/Algorithms/ComputedRectangle.strict`](https://github.com/strict-lang/Strict/blob/master/Examples/Algorithms/ComputedRectangle.strict). Use a computed name when the expression should follow the current values it depends on.
@@ -108,7 +110,7 @@ A type can expose a computed method the same way: `Area = Width * Height` infers
 Absolute Number
 	-1.Absolute is 1
 	1.Absolute is 1
-	value < 0 then 0 - value else value
+	value < 0 then -value else value
 ```
 
 Because `value` is always defined, a parameter or variable can't be called `value`.

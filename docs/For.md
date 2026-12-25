@@ -93,16 +93,16 @@ for Iterator(Number)
 [`Math/Size.strict`](https://github.com/strict-lang/Strict/blob/master/Math/Size.strict) is multidimensional. It returns every `Vector2` position, so `for image.Size` visits every pixel of an image:
 
 ```
-has Width Number with value > 0
-has Height Number with value > 0
+has Width Number with value >= 0 and value.Bits is 32
+has Height Number with value >= 0 and value.Bits is 32
 has iterator
 for Iterator(Vector2)
-	for Height
-		for Width
-			Vector2(index, outer.index)
+	Size(2, 1).for(1) is Vector2(1, 0)
+	for y, x in Height, Width
+		Vector2(x, y)
 ```
 
-`Size(0, 0)` or `Size(-1, 5)` are not valid, because the constraints require all dimensions to be positive.
+`Size(-1, 5)` is not valid, because the constraints require non-negative dimensions (`Size(0, 1).Area is 0`).
 
 # Condition-controlled loops
 
@@ -152,7 +152,7 @@ Index(other Generic) Number
 	for elements
 		if value is other
 			return index
-	-1
+	Number.NotFound
 ```
 
 # The for result

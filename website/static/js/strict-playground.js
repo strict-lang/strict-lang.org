@@ -10,21 +10,22 @@
     area: {
       name: 'Area Calculator',
       typeName: 'AreaCalculator',
-      code: `has width Number
-has height Number
+      code: `has side Number
+has breadth Number
 Area Number
 \tAreaCalculator(3, 4).Area is 12
 \tAreaCalculator(10, 5).Area is 50
-\twidth * height`
+\tside * breadth`
     },
     temperature: {
       name: 'Temperature',
       typeName: 'TemperatureConverter',
       code: `has celsius Number
+constant fahrenheitFreezing = 32
 ToFahrenheit Number
 \tTemperatureConverter(100).ToFahrenheit is 212
 \tTemperatureConverter(0).ToFahrenheit is 32
-\tcelsius * 9 / 5 + 32`
+\tcelsius * 9 / 5 + fahrenheitFreezing`
     },
     fibonacci: {
       name: 'Fibonacci',
@@ -38,19 +39,19 @@ ToFahrenheit Number
     isEven: {
       name: 'Even Numbers',
       typeName: 'IsEven',
-      code: `IsEven(n Number) Boolean
-\tIsEven(4) is true
+      code: `IsEven(number) Boolean
+\tIsEven(4)
 \tIsEven(7) is false
-\tn % 2 is 0`
+\tnumber % 2 is 0`
     },
     custom: {
       name: 'Custom',
       typeName: 'MyType',
-      code: `has value Number
+      code: `has number
 Square Number
 \tMyType(5).Square is 25
 \tMyType(12).Square is 144
-\tvalue * value`
+\tnumber * number`
     }
   };
 

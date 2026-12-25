@@ -7,18 +7,15 @@ Everything in Strict is a type, and every type is one `.strict` file. The file n
 
 ```
 has number
+constant fizzBuzzDivisor = 15
 Classify Text
 	FizzBuzz(3).Classify is "Fizz"
 	FizzBuzz(5).Classify is "Buzz"
 	FizzBuzz(15).Classify is "FizzBuzz"
 	FizzBuzz(7).Classify is "7"
-	if number % 15 is 0
+	if number % fizzBuzzDivisor is 0
 		return "FizzBuzz"
-	if number % 3 is 0
-		return "Fizz"
-	if number % 5 is 0
-		return "Buzz"
-	number to Text
+	number % 3 is 0 then "Fizz" else number % 5 is 0 then "Buzz" else number to Text
 ```
 
 In [VS Code](VSCode.md), a type is also a small, executable explanation: SCrunch shows the results of its tests, hover explains the names, and F12 follows the definitions it uses.

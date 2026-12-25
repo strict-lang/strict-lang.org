@@ -9,6 +9,7 @@
   function evaluateSnippet(sourceCode, typeName = 'Snippet') {
     const rawLines = sourceCode.split(/\r?\n/);
     const members = []; // { name, type, defaultVal }
+    const constants = {};
     const methods = []; // { name, params: [{name, type}], returnType, tests: [], bodyLines: [] }
     let currentMethod = null;
 
@@ -59,6 +60,12 @@
           const type = parts[1] || 'Any';
           members.push({ name, type });
           currentMethod = null;
+        } else if (trimmed.startsWith('constant ')) {
+          const constMatch = trimmed.match(/^constant\s+([A-Za-z][A-Za-z0-9_]*)\s*=\s*(.+)$/);
+          if (constMatch) {
+            constants[constMatch[1]] = evaluateExpression(constMatch[2].trim(), { self: {}, locals: constants });
+          }
+          currentMethod = null;
         } else {
           // Method signature: e.g. "ToFahrenheit Number" or "Area Number" or "Fibonacci(index Number) Number"
           const match = trimmed.match(/^([A-Za-z0-9_]+)(?:\((.*?)\))?(?:\s+([A-Za-z0-9_]+))?$/);
@@ -86,9 +93,10 @@
         }
       } else {
         if (currentMethod) {
-          // Check if it's an inline test assertion: e.g. "Method(args) is expected" or "Type(args).Method is expected"
-          // Exclude lines that are return statements like "n % 2 is 0"
-          const isTestAssertion = checkIsTest(trimmed, currentMethod.name, typeName);
+          // Check if it's an inline test assertion: e.g. "Method(args) is expected", "Type(args).Method is expected", or standalone Boolean "Method(args)"
+          const isTestAssertion = currentMethod.bodyLines.length === 0
+            ? checkIsTest(trimmed, currentMethod.name, typeName)
+            : null;
           if (isTestAssertion) {
             currentMethod.tests.push({
               lineIndex: i,
@@ -124,6 +132,14 @@
           callExpr: callPart,
           expectedExpr: expected.trim(),
           isNot: op.includes('not')
+        };
+      }
+      const bareBoolRegex = new RegExp(`^(?:(?:${tEsc}\\s*\\([^)]*\\)\\s*\\.)?${mEsc}(?:\\s*\\([^)]*\\))?)$`);
+      if (bareBoolRegex.test(line)) {
+        return {
+          callExpr: line,
+          expectedExpr: 'true',
+          isNot: false
         };
       }
       return null;
@@ -260,12 +276,15 @@
         return expr.substring(1, expr.length - 1);
       }
 
-      // Identifiers from context (locals / parameters / members / self)
+      // Identifiers from context (locals / parameters / members / constants / self)
       if (context.locals && expr in context.locals) {
         return context.locals[expr];
       }
       if (context.self && expr in context.self) {
         return context.self[expr];
+      }
+      if (expr in constants) {
+        return constants[expr];
       }
 
       // Check if expr is a memberless method call on self: e.g. ToFahrenheit

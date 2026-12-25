@@ -130,16 +130,15 @@ const blurParallel = [
 ];
 
 const blurCode = [
-  { name: "Strict", lang: "strict", code: `Blurred(bitmap Bitmap) Colors
-	BenchBlur.Blurred(Bitmap.Tiny)(0) is Color(4, 4, 4)
-	for bitmap.Colors
-		Neighbors(bitmap, index).Average
-Neighbors(bitmap Bitmap, pixel Number) Colors
-	BenchBlur.Neighbors(Bitmap.Tiny, 0).Length is 9
-	for Range(-Radius, Radius + 1)
-		for Range(-Radius, Radius + 1)
-			if bitmap.IsInside(pixel, value, outer)
-				bitmap.Colors(pixel + outer * bitmap.Size.Width + value)` },
+  { name: "Strict", lang: "strict", code: `Blur(image Image, colors Colors) Colors
+	BenchBlur.Blur(Image.Tiny, Image.Tiny.Colors)(0) is Color(4, 4, 4)
+	for colors
+		Neighbors(image, colors, index).Average
+Neighbors(image Image, colors Colors, pixel Number) Colors
+	BenchBlur.Neighbors(Image.Tiny, Image.Tiny.Colors, 0).Length is 9
+	for y, x in Range(-radius, radius + 1), Range(-radius, radius + 1)
+		if image.IsInside(pixel, x, y)
+			colors(pixel + x + y * image.Width)` },
   { name: "C", lang: "c", code: `#pragma omp parallel for
 for (int y = 0; y < height; ++y)
 	for (int x = 0; x < width; ++x)

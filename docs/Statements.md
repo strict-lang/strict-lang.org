@@ -49,7 +49,7 @@ Plain numbers are 64-bit floating-point values. A `Number` with a declared `Step
 | `is in`, `is not in` | Containment in lists, ranges, texts and dictionaries | `3 is in (1, 2, 3)`, `"lo" is in "hello there"` |
 | `and`, `or`, `xor`, `not` | Logic, written as words | `true and false is false`, `not false` |
 | `to` | Conversion | `5 to Text is "5"`, `"1.3" to Number is 1.3` |
-| `then` … `else` | Conditional value | `value < 0 then 0 - value else value` |
+| `then` … `else` | Conditional value | `value < 0 then -value else value` |
 
 Operators work on lists element by element: `(1, 2) * 3 is (3, 6)` and `(1, 2) * (3, 5) is (3, 10)`. `+` on texts concatenates and converts numbers: `"Your age is " + 18 is "Your age is 18"`. All operators are methods, so your own types can define them, see [Methods](Methods.md#operators-are-methods).
 

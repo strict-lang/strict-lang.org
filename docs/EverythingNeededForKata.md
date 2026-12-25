@@ -102,7 +102,7 @@ A number other than a single digit, `10`, `0.5` or a power of ten is a named `co
 "5" to Number is 5
 3 is in (1, 2, 3)
 "lo" is in "hello"
-(1 is 1) and (2 is not 3)
+1 is 1 and 2 is not 3
 value > 0 then value else 0
 ```
 

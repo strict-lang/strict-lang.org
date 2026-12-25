@@ -27,14 +27,16 @@ Every `.strict` file is one type, and the file name is the type name. Here is [`
 
 ```
 has celsius Number
+constant fahrenheitFreezing = 32
+constant kelvinFreezing = 273.15
 ToFahrenheit Number
 	TemperatureConverter(100).ToFahrenheit is 212
 	TemperatureConverter(0).ToFahrenheit is 32
-	celsius * 9 / 5 + 32
+	celsius * 9 / 5 + fahrenheitFreezing
 ToKelvin Number
-	TemperatureConverter(100).ToKelvin is 373
-	TemperatureConverter(0).ToKelvin is 273
-	celsius + 273
+	TemperatureConverter(100).ToKelvin is 373.15
+	TemperatureConverter(0).ToKelvin is 273.15
+	celsius + kelvinFreezing
 Run
 	constant boiling = TemperatureConverter(100)
 	constant freezing = TemperatureConverter(0)

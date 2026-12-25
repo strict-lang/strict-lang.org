@@ -24,9 +24,9 @@ Save this as `Prices.strict`. In [VS Code](VSCode.md), the inline tests and line
 The default rounding is half to even: `0.125` rounds to `0.12`, and `0.135` to `0.14`. Add `Floor` or `Ceiling` to choose a direction explicitly:
 
 ```
-Discounted(amount Number with Step 0.01 Floor) Number with Step 0.01
-	Prices(0.1, 1).Discounted(0.015) is 0.09
-	Prices(1, 1).Discounted(0.019) is 0.99
+Discount(amount Number with Step 0.01 Floor) Number with Step 0.01
+	Prices(0.1, 1).Discount(0.015) is 0.09
+	Prices(1, 1).Discount(0.019) is 0.99
 	price - amount
 ```
 

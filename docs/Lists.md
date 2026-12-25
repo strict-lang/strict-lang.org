@@ -172,9 +172,10 @@ You might be surprised how simple `Dictionary.strict` is: lookups are plain loop
 Dictionaries and generic types compile for their concrete key and value types on both the Strict VM and native backend. Native lookup supports instance keys by comparing their members. A mutable dictionary also supports indexed assignment:
 
 ```
+constant apple = "Apple"
 mutable prices = Dictionary(Text, Number)
-prices.Add("Apple", 2)
-prices("Apple") = 3
+prices.Add(apple, 2)
+prices(apple) = 3
 ```
 
 `Add` rejects duplicate keys; indexed assignment updates the mapped value. A mutating call used as a statement must target a `mutable` variable, otherwise it is a `ChangingCallNeedsMutableVariable` error.

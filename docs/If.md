@@ -26,18 +26,15 @@ else if parentheses is 0
 An `if` often leaves a method early with `return`. From [`Examples/Algorithms/FizzBuzz.strict`](https://github.com/strict-lang/Strict/blob/master/Examples/Algorithms/FizzBuzz.strict):
 
 ```
+constant fizzBuzzDivisor = 15
 Classify Text
 	FizzBuzz(3).Classify is "Fizz"
 	FizzBuzz(5).Classify is "Buzz"
 	FizzBuzz(15).Classify is "FizzBuzz"
 	FizzBuzz(7).Classify is "7"
-	if number % 15 is 0
+	if number % fizzBuzzDivisor is 0
 		return "FizzBuzz"
-	if number % 3 is 0
-		return "Fizz"
-	if number % 5 is 0
-		return "Buzz"
-	number to Text
+	number % 3 is 0 then "Fizz" else number % 5 is 0 then "Buzz" else number to Text
 ```
 
 When an `if` with an `else` is the last line of a method, the value of the branch that runs is the result. No `return` is needed:

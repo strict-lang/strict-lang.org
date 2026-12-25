@@ -92,8 +92,8 @@ STRICT_GPU=0 ./Release/Windows/Ben.exe solve beginner training LargestOfThree Me
 The five katas were timed with a small Strict program that runs Ben for each and reads `ProcessResult.Seconds`:
 
 ```strict
-has logger
 constant BenExe = "C:/code/GitHub/strict-lang/Ben/Release/Windows/Ben.exe"
+constant separator = " | "
 constant Katas = ("beginner RectanglePerimeter", "beginner LargestOfThree", "lists CountEvens", "lists DigitSum", "beginner IsGregorianLeapYear")
 Run(arguments Texts) slow
 	knowledge = arguments.Length > 0 then arguments(0) else "obj/Missing.json"
@@ -102,10 +102,11 @@ Run(arguments Texts) slow
 		words = value.Split(" ")
 		solve = "solve " + words(0) + " training " + words(1) + " " + knowledge + " Tasks/Tasks.json"
 		result = Process.RunTool(BenExe, solve)
-		logger.Log(label + " | " + words(1) + " | " + result.Seconds + " s | " + Text.Combine(Found(result.Output.Lines), " / "))
-Found(lines Texts) Texts
-	BlogTimes.Found(("x", "A verified, 3 candidates: a")) is ("A verified, 3 candidates: a")
-	BlogTimes.Found(("x", "y")).Length is 0
+		matches = Text.Combine(Find(result.Output.Lines), " / ")
+		logger.Log(label + separator + words(1) + separator + result.Seconds + " s" + separator + matches)
+Find(lines Texts) Texts
+	BlogTimes.Find(("x", "A verified, 3 candidates: a")) is ("A verified, 3 candidates: a")
+	BlogTimes.Find(("x", "y")).Length is 0
 	for lines
 		if " candidates" is in value
 			value

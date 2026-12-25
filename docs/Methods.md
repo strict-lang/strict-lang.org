@@ -42,7 +42,7 @@ Index(other Generic) Number
 	for elements
 		if value is other
 			return index
-	-1
+	Number.NotFound
 ```
 
 `if` and `for` are expressions too, so a method can end with them. A method that ends with a `for` loop returns the combined loop result: a list, a sum, a concatenated text, or for a `Boolean` method, whether any iteration was true. See [For](For.md#the-for-result).
