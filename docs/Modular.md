@@ -189,7 +189,7 @@ Strict is ahead on every row. The small lists run on one thread in both language
 | 1,000          | 1.29     | 1.39       |
 | 10,000         | 5.9      | 6.2        |
 
-Both are close to what the GPU can do, Mojo's hand written kernel is about 5-10 % faster for bigger resolutions (which is very impressive, ever other mandelbrot implementation we tested and compared against is far behind). The same loop without a GPU takes 8 ms at 100 iterations on all cores in Strict, the calculation as an ordinary Mojo loop on its one thread 88 ms.
+Both are close to what the GPU can do, Mojo's hand written kernel is about 5-10 % faster for bigger resolutions (which is very impressive, every other Mandelbrot implementation we tested and compared against is far behind). The same loop without a GPU takes 8 ms at 100 iterations on all cores in Strict, the calculation as an ordinary Mojo loop on its one thread 88 ms.
 
 FractalZoomer is a bit slower than both because it does more: it iterates the difference to one reference orbit calculated with double-double numbers, which is what lets it zoom to 1e30 where 32 bit floats stop after a few ten thousand times. The same full HD image takes it 1.2 ms at 100, 2.4 ms at 1,000 and 13.4 ms at 10,000 iterations, and for a view this far out the extra work buys nothing. FractalZoomer is built for zooming, not for one image: in its window it computes a new image for every frame, on average in 1 to 3 ms while zooming to 1e10 and 1e14 with up to 4,100 iterations.
 
